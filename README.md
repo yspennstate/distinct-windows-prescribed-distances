@@ -2,9 +2,9 @@
 
 **Yitzchak Shmalo · December 2026**
 
-[Read the paper](windows.pdf) · [LaTeX source](windows.tex) · [Proof audit](AUDIT.md)
+[Read the paper](editions/v2/windows.pdf) · [LaTeX source](editions/v2/windows.tex) · [Proof audit](AUDIT.md)
 
-[Second edition, 19 December 2026](editions/v2/windows.pdf) · [its source](editions/v2/windows.tex) · [about this edition](editions/v2/README.md)
+First edition: [PDF](windows.pdf) · [source](windows.tex)
 
 Take a long legal sequence and compare words starting at specified distances.
 How many letters must we read to guarantee a difference everywhere?
