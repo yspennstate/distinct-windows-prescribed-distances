@@ -1,0 +1,596 @@
+{
+  "labels": {
+    "census": [
+      "F.2",
+      "25",
+      "subsection.F.2"
+    ],
+    "checks": [
+      "F.4",
+      "27",
+      "subsection.F.4"
+    ],
+    "choice": [
+      "D",
+      "17",
+      "appendix.D"
+    ],
+    "complete": [
+      "D.2",
+      "19",
+      "subsection.D.2"
+    ],
+    "component": [
+      "A.2",
+      "9",
+      "subsection.A.2"
+    ],
+    "decode": [
+      "C",
+      "14",
+      "appendix.C"
+    ],
+    "dense": [
+      "E.3",
+      "22",
+      "subsection.E.3"
+    ],
+    "exact": [
+      "3.1",
+      "6",
+      "subsection.3.1"
+    ],
+    "exactproof": [
+      "E.4",
+      "23",
+      "subsection.E.4"
+    ],
+    "finite": [
+      "F",
+      "24",
+      "appendix.F"
+    ],
+    "graph": [
+      "A",
+      "7",
+      "appendix.A"
+    ],
+    "idea": [
+      "2.1",
+      "3",
+      "subsection.2.1"
+    ],
+    "intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "labels": [
+      "E.2",
+      "21",
+      "subsection.E.2"
+    ],
+    "nt:dw1001": [
+      "E.1",
+      "20",
+      "section*.72"
+    ],
+    "nt:dw1005": [
+      "E.1",
+      "20",
+      "section*.73"
+    ],
+    "nt:dw1026": [
+      "9",
+      "20",
+      "section*.74"
+    ],
+    "nt:dw1040": [
+      "E.2",
+      "21",
+      "section*.75"
+    ],
+    "nt:dw1045": [
+      "E.2",
+      "21",
+      "section*.76"
+    ],
+    "nt:dw1054": [
+      "E.2",
+      "21",
+      "section*.77"
+    ],
+    "nt:dw1060": [
+      "E.2",
+      "21",
+      "section*.78"
+    ],
+    "nt:dw1091": [
+      "E.3",
+      "22",
+      "section*.79"
+    ],
+    "nt:dw1099": [
+      "E.3",
+      "22",
+      "section*.80"
+    ],
+    "nt:dw1122": [
+      "E.3",
+      "22",
+      "section*.81"
+    ],
+    "nt:dw1143": [
+      "E.4",
+      "23",
+      "section*.82"
+    ],
+    "nt:dw1168": [
+      "F.1",
+      "24",
+      "section*.83"
+    ],
+    "nt:dw1172": [
+      "F.1",
+      "24",
+      "section*.84"
+    ],
+    "nt:dw1204": [
+      "11",
+      "24",
+      "section*.85"
+    ],
+    "nt:dw1212": [
+      "F.2",
+      "25",
+      "section*.86"
+    ],
+    "nt:dw1254": [
+      "12",
+      "25",
+      "section*.87"
+    ],
+    "nt:dw1268": [
+      "F.3",
+      "26",
+      "section*.88"
+    ],
+    "nt:dw1276": [
+      "F.3",
+      "26",
+      "section*.89"
+    ],
+    "nt:dw129": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "nt:dw130": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "nt:dw1314": [
+      "13",
+      "26",
+      "section*.90"
+    ],
+    "nt:dw1322": [
+      "F.4",
+      "27",
+      "section*.91"
+    ],
+    "nt:dw1354": [
+      "F.4",
+      "27",
+      "section*.92"
+    ],
+    "nt:dw136": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "nt:dw155": [
+      "2",
+      "2",
+      "section*.4"
+    ],
+    "nt:dw158": [
+      "2",
+      "2",
+      "section*.5"
+    ],
+    "nt:dw165": [
+      "2",
+      "2",
+      "section*.6"
+    ],
+    "nt:dw170": [
+      "2.1",
+      "2",
+      "section*.7"
+    ],
+    "nt:dw181": [
+      "2",
+      "2",
+      "section*.8"
+    ],
+    "nt:dw192": [
+      "2",
+      "2",
+      "section*.9"
+    ],
+    "nt:dw200": [
+      "2.1",
+      "3",
+      "section*.10"
+    ],
+    "nt:dw232": [
+      "1",
+      "3",
+      "section*.11"
+    ],
+    "nt:dw239": [
+      "1",
+      "3",
+      "section*.12"
+    ],
+    "nt:dw251": [
+      "2.2",
+      "4",
+      "section*.13"
+    ],
+    "nt:dw263": [
+      "2.2",
+      "4",
+      "section*.14"
+    ],
+    "nt:dw290": [
+      "3",
+      "5",
+      "section*.15"
+    ],
+    "nt:dw295": [
+      "3",
+      "5",
+      "section*.16"
+    ],
+    "nt:dw299": [
+      "3",
+      "5",
+      "section*.17"
+    ],
+    "nt:dw303": [
+      "3",
+      "5",
+      "section*.18"
+    ],
+    "nt:dw311": [
+      "3.1",
+      "5",
+      "section*.19"
+    ],
+    "nt:dw330": [
+      "3.1",
+      "6",
+      "section*.20"
+    ],
+    "nt:dw378": [
+      "A",
+      "7",
+      "section*.21"
+    ],
+    "nt:dw385": [
+      "A",
+      "7",
+      "section*.22"
+    ],
+    "nt:dw391": [
+      "A",
+      "7",
+      "section*.23"
+    ],
+    "nt:dw397": [
+      "A",
+      "7",
+      "section*.24"
+    ],
+    "nt:dw407": [
+      "A",
+      "7",
+      "section*.25"
+    ],
+    "nt:dw411": [
+      "A",
+      "7",
+      "section*.26"
+    ],
+    "nt:dw416": [
+      "A",
+      "7",
+      "section*.27"
+    ],
+    "nt:dw421": [
+      "A.1",
+      "8",
+      "section*.28"
+    ],
+    "nt:dw428": [
+      "A.1",
+      "8",
+      "section*.29"
+    ],
+    "nt:dw433": [
+      "A.1",
+      "8",
+      "section*.30"
+    ],
+    "nt:dw438": [
+      "A.1",
+      "8",
+      "section*.31"
+    ],
+    "nt:dw478": [
+      "A.2",
+      "9",
+      "section*.32"
+    ],
+    "nt:dw485": [
+      "A.1",
+      "9",
+      "section*.33"
+    ],
+    "nt:dw490": [
+      "A.2",
+      "9",
+      "section*.34"
+    ],
+    "nt:dw496": [
+      "A.2",
+      "9",
+      "section*.35"
+    ],
+    "nt:dw500": [
+      "A.2",
+      "9",
+      "section*.36"
+    ],
+    "nt:dw504": [
+      "A.2",
+      "9",
+      "section*.37"
+    ],
+    "nt:dw518": [
+      "B",
+      "10",
+      "section*.38"
+    ],
+    "nt:dw525": [
+      "B.1",
+      "10",
+      "section*.39"
+    ],
+    "nt:dw542": [
+      "B",
+      "10",
+      "section*.40"
+    ],
+    "nt:dw548": [
+      "B",
+      "10",
+      "section*.41"
+    ],
+    "nt:dw581": [
+      "3",
+      "11",
+      "section*.42"
+    ],
+    "nt:dw598": [
+      "3",
+      "11",
+      "section*.43"
+    ],
+    "nt:dw606": [
+      "3",
+      "12",
+      "section*.44"
+    ],
+    "nt:dw617": [
+      "3",
+      "12",
+      "section*.45"
+    ],
+    "nt:dw644": [
+      "4",
+      "12",
+      "section*.46"
+    ],
+    "nt:dw657": [
+      "4",
+      "13",
+      "section*.47"
+    ],
+    "nt:dw665": [
+      "4",
+      "13",
+      "section*.48"
+    ],
+    "nt:dw704": [
+      "C",
+      "14",
+      "section*.49"
+    ],
+    "nt:dw710": [
+      "C",
+      "14",
+      "section*.50"
+    ],
+    "nt:dw716": [
+      "C.1",
+      "14",
+      "section*.51"
+    ],
+    "nt:dw725": [
+      "C",
+      "14",
+      "section*.52"
+    ],
+    "nt:dw745": [
+      "C",
+      "15",
+      "section*.53"
+    ],
+    "nt:dw749": [
+      "C",
+      "15",
+      "section*.54"
+    ],
+    "nt:dw798": [
+      "C.1",
+      "16",
+      "section*.55"
+    ],
+    "nt:dw804": [
+      "C.1",
+      "16",
+      "section*.56"
+    ],
+    "nt:dw821": [
+      "C.1",
+      "16",
+      "section*.57"
+    ],
+    "nt:dw829": [
+      "C.2",
+      "16",
+      "section*.58"
+    ],
+    "nt:dw834": [
+      "C.1",
+      "16",
+      "section*.59"
+    ],
+    "nt:dw844": [
+      "D",
+      "17",
+      "section*.60"
+    ],
+    "nt:dw849": [
+      "D.1",
+      "17",
+      "section*.61"
+    ],
+    "nt:dw855": [
+      "D",
+      "17",
+      "section*.62"
+    ],
+    "nt:dw859": [
+      "D",
+      "17",
+      "section*.63"
+    ],
+    "nt:dw893": [
+      "D.1",
+      "18",
+      "section*.64"
+    ],
+    "nt:dw898": [
+      "D.1",
+      "18",
+      "section*.65"
+    ],
+    "nt:dw906": [
+      "D.1",
+      "18",
+      "section*.66"
+    ],
+    "nt:dw915": [
+      "D.1",
+      "18",
+      "section*.67"
+    ],
+    "nt:dw946": [
+      "D.2",
+      "19",
+      "section*.68"
+    ],
+    "nt:dw954": [
+      "D.2",
+      "19",
+      "section*.69"
+    ],
+    "nt:dw972": [
+      "D.2",
+      "19",
+      "section*.70"
+    ],
+    "nt:dw992": [
+      "E.1",
+      "20",
+      "section*.71"
+    ],
+    "orbits": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "parts": [
+      "A.1",
+      "8",
+      "subsection.A.1"
+    ],
+    "periodproof": [
+      "C.1",
+      "16",
+      "subsection.C.1"
+    ],
+    "related": [
+      "2.2",
+      "4",
+      "subsection.2.2"
+    ],
+    "results": [
+      "2",
+      "2",
+      "section.2"
+    ],
+    "ruler": [
+      "E.1",
+      "20",
+      "subsection.E.1"
+    ],
+    "surgery": [
+      "B",
+      "10",
+      "appendix.B"
+    ],
+    "timing": [
+      "D.1",
+      "18",
+      "subsection.D.1"
+    ]
+  },
+  "pdf": "2b9a8488bc4d9f0fc79c5dc3e230d50637292da749566bc2fdc8476b08ef30c3",
+  "review": {
+    "items": {
+      "70:\\lambda^L": {
+        "reason": "The estimate on legal words raises the same entropy growth factor to the observation length L.",
+        "row": 8
+      },
+      "70:\\lambda^m": {
+        "reason": "The Perron estimate raises the same growth factor to a path length in the presentation graph.",
+        "row": 8
+      },
+      "70:\\lambda^n": {
+        "reason": "The supply of primitive words uses the entropy growth factor raised to the cycle length n.",
+        "row": 8
+      }
+    },
+    "rebound_by": "claude-1a982387: Math Brain citation, availability and declaration edits only; notation rows unchanged",
+    "rebound_from": "8c62b3831f124f2098470b24858abd7babb3c3253abb1e9fd876a471026bb400",
+    "source": "b669fae7b922662700f7b402234c6312157f3ec871f98c53003d9404cbc67cf6"
+  },
+  "source": "b669fae7b922662700f7b402234c6312157f3ec871f98c53003d9404cbc67cf6",
+  "version": "1.0"
+}

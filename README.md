@@ -4,6 +4,8 @@
 
 [Read the paper](windows.pdf) · [LaTeX source](windows.tex) · [Proof audit](AUDIT.md)
 
+[Second edition, 19 December 2026](editions/v2/windows.pdf) · [its source](editions/v2/windows.tex) · [about this edition](editions/v2/README.md)
+
 Take a long legal sequence and compare words starting at specified distances.
 How many letters must we read to guarantee a difference everywhere?
 In a mixing shift of finite type, the worst length grows like the logarithm

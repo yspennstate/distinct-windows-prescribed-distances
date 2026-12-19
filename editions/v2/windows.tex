@@ -1,0 +1,1679 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1in,right=1in,top=.94in,bottom=.96in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,microtype}
+\usepackage{array,longtable}
+\usepackage{tikz}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\pdfgentounicode=1
+\hypersetup{pdftitle={Distinct windows at prescribed distances},pdfauthor={Yitzchak Shmalo}}
+\definecolor{navy}{HTML}{18334F}
+\definecolor{sea}{HTML}{087872}
+\definecolor{rust}{HTML}{AB4829}
+\definecolor{sky}{HTML}{D9E9F6}
+\definecolor{mist}{HTML}{EDF4F4}
+\definecolor{peach}{HTML}{FBE2D4}
+\definecolor{mint}{HTML}{C6E7E1}
+\pagestyle{plain}
+\setlength\parskip{1.9pt}
+\setlength\parindent{1.1em}
+\setlength\emergencystretch{2em}
+\setlength\abovedisplayskip{7pt}
+\setlength\belowdisplayskip{7pt}
+\linespread{1.025}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\qzero}{q_0}
+\newcommand{\qone}{q_1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\linksec}[1]{\hyperref[#1]{Section~\ref*{#1}}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\newsec}[1]{\clearpage\section{#1}}
+\newcommand{\subpage}[1]{\clearpage\subsection{#1}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\KK}{\mathcal{K}}
+\newcommand{\BB}{\mathcal{B}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\II}{\mathcal{I}}
+\newcommand{\vv}{d_{\mathrm{TV}}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\weak}{\longrightarrow}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\img}[1]{\vspace{4pt}\par\noindent{\small #1}\par}
+\newcommand{\bfit}[1]{\textcolor{navy}{\textbf{#1}}}
+\newcommand{\sep}{\operatorname{sep}}
+\newcommand{\orb}{\operatorname{Orb}}
+\newcommand{\rd}{\overline{\operatorname{dens}}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\cyl}{\operatorname{Cyl}}
+\newcommand{\card}[1]{\#\left\{#1\right\}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\figline}[2]{\par\smallskip\refstepcounter{figure}\label{#1}\noindent
+{\small\textbf{Figure \thefigure.}\enspace #2}\par}
+\newcommand{\Qlag}{\mathsf{Q}}
+\newcommand{\Plag}{\mathsf{P}}
+\newcommand{\Fset}{\mathsf{F}}
+\newcommand{\Hhold}{\mathsf{H}}
+\newcommand{\diamD}{\operatorname{diam}}
+\newcommand{\oz}{\{0,1\}}
+\newcommand{\Nzero}{\N_0}
+\newcommand{\ud}[1]{\overline{\mathrm d}(#1)}
+\newcommand{\eto}{\longrightarrow}
+\newcommand{\cardn}[1]{\#\{#1\}}
+\usetikzlibrary{arrows.meta,calc}
+\tikzset{txt/.style={text=navy,font=\small},thinbox/.style={rounded corners=2pt,draw=navy!50,fill=sky,align=center,inner sep=6pt},flow/.style={-{Latex[length=2mm]},draw=navy!85,line width=.75pt}}
+
+\newcommand{\sh}{\sigma}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\markc}{\mathcal C}
+\newcommand{\gapset}{\mathcal D}
+\newcommand{\hc}{h_{\mathrm{top}}}
+\newcommand{\hh}{h}
+\newcommand{\cyc}{\mathcal C}
+\newcommand{\pp}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\length}{\ell}
+\newcommand{\rran}{\mathcal R}
+\newcommand{\brun}[1]{\lVert#1\rVert_{\R/\Z}}
+\newcommand{\mapto}{\longrightarrow}
+\begin{document}
+\title{Distinct windows at prescribed distances}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\maketitle
+
+
+
+\begin{abstract}
+Let $X$ be a mixing shift of finite type of entropy $h>0$. For any
+$M$ prescribed positive distances there is a periodic point of $X$
+whose length-$L$ windows differ at all these distances, at every
+starting position, with $L\le h^{-1}\log M+O_X(1)$. The bound is
+sharp up to the additive constant, independently of the largest
+distance. The subshift defined by the distance restrictions has entropy at least
+$c_X/\log(2M)$.
+
+We also construct a point of each sufficiently large least period $N$
+whose $N$ cyclic windows of length $h^{-1}\log N+O_X(1)$ are distinct.
+Both statements follow by joining cycles of legal words and varying
+short portions of the resulting tour. For a mixing shift with a fixed
+point we obtain the sharp common separation length
+$2h^{-1}\log k+O_X(1)$ for forward-invariant distributional scrambling
+of order $k$.
+\end{abstract}
+
+\section{Three questions about one word}\label{intro}
+\phantomsection\label{nt:dw129}Write $x[i,i+L)$ for the word of length $L$ starting at $i$.
+\phantomsection\label{nt:dw130}Suppose that a list $D$ of forbidden distances is given. We seek
+a legal sequence $x$ satisfying
+\begin{equation}\label{avoid}
+ x[i,i+L)\ne x[i+d,i+d+L)
+ \qquad(i\in\Z,\ d\in D).
+\end{equation}
+\phantomsection\label{nt:dw136}The size of the list and its largest entry play different roles.
+For $D=\{1,\ldots,M\}$ the first $M+1$ windows must all be distinct.
+For a single distance $d$, any prescribed bound on the period
+can be defeated by making $d$ divisible by every period up to that
+bound. Can one still bound the required window length using only
+the size of the list?
+
+A second question fixes the period and asks for the length needed
+to identify a position in one circuit. A third asks how well a
+single orbit can separate a finite set of its translates. Each
+difference of two translating times becomes a forbidden distance.
+This gives a quadratic increase in the size of the list. We will
+see why the resulting factor of two in the window length is real.
+
+\smallskip\noindent
+\textbf{Keywords.} Symbolic dynamics, de Bruijn sequences, return
+times, finite type, distributional chaos.
+
+\clearpage\section{Results}\label{results}
+\phantomsection\label{nt:dw155}A shift of finite type is specified by finitely many forbidden
+words over a finite alphabet. We assume mixing and positive topological
+entropy $h$. Until \linksec{orbits} we work with two-sided sequences.
+\phantomsection\label{nt:dw158}Write $\LL_L(X)$ for the set of length-$L$ words, put $\lambda=e^h$
+and use natural logarithms. Let $X(D,L)$ be the subshift cut out in
+$X$ by \eqref{avoid}. For a nonempty finite $D\subset\N$ define
+\[
+ a_X(D)=\min\{L\ge1: X(D,L)\ne\varnothing\},\qquad
+ A_X(M)=\sup_{|D|=M}a_X(D).
+\]
+\phantomsection\label{nt:dw165}Use $+\infty$ for an empty minimum. A nonempty $X(D,L)$ contains
+a periodic point by the finite graph presentation. The construction
+below gives such a point explicitly in terms of a finite tour.
+
+\begin{theorem}[Prescribed distances]\label{main}
+\phantomsection\label{nt:dw170}There are constants $C_X,c_X>0$ such that for every nonempty finite
+$D\subset\N$ with $|D|=M$ we have
+\[
+ \hc(X(D,L))\ \ge\ \frac{c_X}{\log(2M)}
+ \qquad\text{for}\quad
+ L=\ceil{\frac{\log M}{h}}+C_X.
+\]
+Here $C_X$ may be taken integral. In particular,
+$A_X(M)=h^{-1}\log M+O_X(1)$.
+\end{theorem}
+
+\phantomsection\label{nt:dw181}For prescribed circumference, let $b_X(N)$ be the least length for
+which a period-$N$ point has $N$ pairwise distinct cyclic windows.
+This condition forces the least period to be $N$.
+
+\begin{theorem}[Prescribed period]\label{period}
+For every sufficiently large integer $N$,
+\[
+                  b_X(N)=h^{-1}\log N+O_X(1).
+\]
+\end{theorem}
+
+\phantomsection\label{nt:dw192}The lower bounds follow from $|\LL_L(X)|\le C\lambda^L$.
+For Theorem~\ref{main} take $D=\{1,\ldots,M\}$ and count the first
+$M+1$ windows. For Theorem~\ref{period} count the $N$ windows of
+one circuit. We will derive the word estimate and prove the upper
+bounds in \hyperref[graph]{Appendices~\ref*{graph}}--\ref{choice}. The application
+to invariant sets is Theorem~\ref{invariant}.
+
+\clearpage\subsection{Why the largest distance need not enter}\label{idea}
+\phantomsection\label{nt:dw200}A long word with distinct cyclic windows is a good starting point.
+Using that word at a single fixed period $Q$ still fails when
+some $d\in D$ is a multiple of $Q$. Our construction provides two
+ways to traverse the same circuit, with lengths differing by a
+bounded integer $p$. Each window records a position on the original
+circuit up to a bounded adjustment in the traversal time.
+
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=.84cm,txt]
+\foreach \y/\lab in {2/0,1/1,0/2}{
+ \node[anchor=east] at (-.12,\y){lap $\lab$};
+ \fill[sky] (0,\y-.21) rectangle (10.5,\y+.21);
+}
+\foreach \y/\start/\finish/\pos in {2/1/2/6.35,1/1/2.58/6.93,0/1/2/6.35}{
+ \fill[mint] (\start,\y-.21) rectangle (\finish,\y+.21);
+ \fill[navy] (\pos,\y-.29) rectangle (\pos+.13,\y+.29);
+}
+\fill[sea] (2,1-.21) rectangle (2.58,1+.21);
+\fill[mint] (8.1,-.21) rectangle (9.1,.21);
+\fill[sea] (9.1,-.21) rectangle (9.68,.21);
+\draw[dashed,rust] (6.415,-.36)--(6.415,2.44);
+\draw[dashed,rust] (6.995,.55)--(6.995,1.45);
+\draw[<->,rust] (6.42,.56)--(6.99,.56);
+\node[above] at (6.42,2.49){a fixed decoded position};
+\node[below,align=center] at (2.1,-.44){extension before\\the position};
+\node[below,align=center] at (8.65,-.44){extension after\\the position};
+\end{tikzpicture}
+\end{center}
+\figline{fig:intro}{A longer marker delays subsequent positions. Placing
+the same extra length later in the lap leaves the indicated position
+unchanged. The diagram compares offsets from a common cut.}
+
+\phantomsection\label{nt:dw232}Choose a real average lap length $\beta$. Round each intended starting
+time $j\beta$ to a multiple of $p$ from below. The timing error stays
+bounded, however many laps intervene. Equal windows at distance $d$
+would therefore imply
+\[
+                |d-r\beta|\le 4p\quad\text{for some }r\in\N .
+\]
+\phantomsection\label{nt:dw239}As $\beta$ ranges between $A$ and $2A$, this excludes a fraction
+$O(p/A)$ in the reciprocal parameter for each $d$. Taking $A$
+a sufficiently large multiple of $M$ leaves room to choose $\beta$.
+
+The cost comes from distinguishing the positions on a circuit of
+length comparable with $M$. The main combinatorial step is to do so
+in a mixing shift while leaving enough independent choices of marker
+lengths. A constant loss in the fraction of words used costs only
+a bounded number of extra symbols.
+
+\clearpage\subsection{Related problems}\label{related}
+\head{Cyclic words.}
+\phantomsection\label{nt:dw251}In the full shift on $q$ letters, generalized de Bruijn words have
+$\min(q^j,N)$ different cyclic factors of each length $j$. They
+exist for every length $N$ by the results discussed and proved in
+Gabric, Holub and Shallit \cite[Corollary~1]{GHS}. This gives the exact bound
+$\ceil{\log_q N}$ for $N\ge2$. Our prescribed-period theorem concerns
+arbitrary fixed mixing constraints, and allows a bounded additive
+loss. It does not assert maximum complexity at every shorter length.
+
+Moreno \cite{Moreno} studies cyclic enumeration of a specified
+dictionary. His Theorem~10 uses an irreducibility hypothesis on
+the auxiliary system for a dictionary of periodic words. The
+adjacent-symbol rules of $X$ alone need not give that connectivity.
+\phantomsection\label{nt:dw263}For instance, present the full binary shift by its overlapping pairs.
+An allowed word of pairs that is also a periodic block is determined
+by its first $n-1$ pairs when $n\ge2$. Its last pair must join the
+last bit already seen to the first bit. A walk using only these
+length-$n$ blocks has unique continuation by rotation. To build a
+long circuit we will allow intermediate windows outside the periodic
+dictionary, paying a bounded increase in length.
+
+\head{Repeated blocks.}
+Schroeder and Weil \cite[Theorem~1.1]{SW} construct full-shift
+sequences with lower bounds on the first repetition distance
+simultaneously at all sufficiently large lengths, at exponential
+rates below the entropy. Our quantifiers are different. The word
+may depend on $D$ and the restriction is at a single length. The
+distances may be arbitrarily far apart and may all be very large.
+The leading constant in Theorem~\ref{main} is exact even at bounded
+additive error.
+
+\head{Dynamics.}
+Invariant scrambled sets and their higher-order versions appear in
+\cite{FOW,LLX,LO}. In \cite{YS} the author studied separation of
+finite lists of lags for more general maps. Here we use the
+combinatorics of a mixing finite-type shift to identify the exact
+coefficient of $\log k$ and give a direct construction.
+No result from \cite{YS} is required in the proofs below.
+
+\clearpage\section{Distributional scrambling on one orbit}\label{orbits}
+\phantomsection\label{nt:dw290}Let $X$ now be a mixing one-sided or two-sided shift of finite
+type of entropy $h>0$, with left shift $\sh$. For $S\subset\Nzero$ put
+\[
+ \ud{S}=\limsup_{N\to\infty}\frac{|S\cap[0,N)|}{N}.
+\]
+\phantomsection\label{nt:dw295}We say that a tuple $(x_1,\ldots,x_k)$ is \emph{close at all scales}
+if for every $r\ge1$ the $k$ words $x_j[i,i+r)$ are all equal on a
+set of starts $i\ge0$ of upper density one. In the two-sided case
+we also obtain this property on $[i-r,i+r+1)$.
+\phantomsection\label{nt:dw299}We say that the tuple \emph{separates at length $L$} if the $k$
+words $x_j[i,i+L)$ are pairwise distinct on a set of starts of
+upper density one. These two sets of times need not coincide.
+
+\phantomsection\label{nt:dw303}Call a set distributionally scrambled at order $k$ and length $L$
+if both requirements hold for every tuple of $k$ distinct points
+in it. On the one-sided shift with first-mismatch metric
+$d_\theta(x,y)=\theta^{\min\{j\ge0:x_j\ne y_j\}}$, $0<\theta<1$,
+and distance zero on the diagonal, length-$L$ separation means
+all pairwise distances exceed $\theta^L$ on the indicated set.
+
+\begin{theorem}\label{invariant}
+\phantomsection\label{nt:dw311}Suppose $X$ has a fixed point. There is a dense forward-invariant
+countable union $S$ of Cantor sets which is distributionally scrambled
+at every order $k\ge2$, with common lengths
+\[
+                   L_k\le\frac{2\log k}{h}+O_X(1).
+\]
+Conversely, if an infinite forward-invariant set is distributionally
+scrambled at order $k$ and length $L$, then
+$L\ge 2h^{-1}\log k-O_X(1)$.
+\end{theorem}
+
+The lower bound concerns the forward-window convention above.
+Two-sided centered windows have twice the radius plus one symbols.
+Their length gives the same asymptotic because a fixed translation
+of the time set preserves upper density.
+
+The proof and the fixed point obstruction are given in
+\hyperref[appinv]{Appendix~\ref*{appinv}}.
+\clearpage\subsection{An exact formula for the invariant length}\label{exact}
+\phantomsection\label{nt:dw330}Write $\Delta U=\{u-v:u,v\in U,\ u>v\}$. If $X$ is one-sided,
+compute $a_X$ in its two-sided extension, which has the same
+language. Define
+\[
+              B_X(k)=\max_{\substack{U\subset\Nzero\\|U|=k}}
+                              a_X(\Delta U).
+\]
+The maximum exists because the values are integers and bounded
+by Theorem~\ref{main}. We can identify the optimum at every order,
+without an additive error.
+
+\begin{corollary}\label{optimum}
+Under the fixed point hypothesis of Theorem~\ref{invariant}, every
+infinite forward-invariant set distributionally scrambled at order
+$k$ and length $L$ has $L\ge B_X(k)$. One dense forward-invariant
+countable union of Cantor sets realizes $L_k=B_X(k)$ simultaneously
+for all $k\ge2$.
+\end{corollary}
+
+The proof is in \hyperref[appinv]{Appendix~\ref*{appinv}}.
+For $k=2$ the formula reads $B_X(2)=A_X(1)$. At $k=3$ the
+binary full shift already exhibits a distinction between counting
+the first four positions and testing all triples. The differences
+of $\{0,1,4\}$ give $\{1,3,4\}$, which require length three by
+\hyperref[finite]{Appendix~\ref*{finite}}. Four consecutive
+positions can be distinguished at length two.
+
+\head{Guide to the proofs.}
+The basic cycles in \hyperref[graph]{Appendix~\ref*{graph}} are
+legal words with a marker that occurs once. A local change
+between two words permits a transposition of successors.
+\hyperref[surgery]{Appendix~\ref*{surgery}} uses copies with
+different tags to keep the resulting changes sparse.
+\hyperref[decode]{Appendix~\ref*{decode}} shows that the marker
+can vary in length without obscuring the position, which proves
+Theorem~\ref{period}. \hyperref[choice]{Appendix~\ref*{choice}}
+uses a rounded progression of starting times to prove
+Theorem~\ref{main}. The invariant construction then needs only
+a difference set, a finite bridge and long blocks of agreement
+and separation.
+
+\smallskip
+\noindent A \hyperref[notation]{table of symbols} closes the paper.
+All constants with subscript $X$ depend only on the
+fixed shift and its presentation.
+
+\appendix
+\clearpage\section{Markers and paths}\label{graph}
+\phantomsection\label{nt:dw378}We first work with a finite directed graph on a set of vertices $V$,
+with primitive zero-one adjacency matrix $B$. Points of $X$ are
+walks written as vertex sequences. A path of $m$ edges includes
+$m+1$ vertices. A loop of $m$ edges based at $v$ is written as a
+word of $m$ letters by omitting its terminal copy of $v$. This
+convention makes the length additive under concatenation of loops.
+
+\phantomsection\label{nt:dw385}By the Perron--Frobenius theorem there are positive constants $c,C$
+such that for $i,j\in V$ and all sufficiently large $m$,
+\begin{equation}\label{PF}
+ c\lambda^m\le (B^m)_{ij}\le C\lambda^m,\qquad
+ \lambda=\rho(B)>1.
+\end{equation}
+\phantomsection\label{nt:dw391}The upper bound holds for all $m\ge0$ on increasing $C$.
+Summing over endpoints gives $|\LL_L(X)|\asymp_X\lambda^L$.
+In particular $h=\log\lambda$. See \cite{LM} for the standard
+graph presentation and entropy formula.
+
+\head{Reduction to this presentation.}
+\phantomsection\label{nt:dw397}If membership in $X$ is determined by legal blocks of length $s+1$,
+use its occurring $s$-blocks as vertices, moving one place at a time.
+Here we may take $s\ge1$. Mixing gives primitivity because each
+ordered pair of occurring blocks can be joined at all sufficiently
+large gaps. A window of $L$ vertices encodes exactly a window of
+$L+s-1$ original symbols. Least periods are preserved, and growth
+rates of word counts are unchanged, also on any subshift. Thus a
+bounded additive change of all lengths suffices to return to $X$.
+
+\head{A shortest cycle.}
+\phantomsection\label{nt:dw407}Fix a shortest directed cycle $C_*$ of length $p$. Its vertices
+induce precisely that cycle. Any additional edge between them would
+close a shorter directed cycle along $C_*$. They form a proper
+subset of $V$, since otherwise the graph would have entropy zero.
+\phantomsection\label{nt:dw411}Mark a vertex by $0$ if it is on $C_*$, and by $1$ otherwise.
+A stretch of $u\ge1$ zeros in the marked word can therefore come
+from at most $p$ actual strings of vertices. This constant, independent
+of $u$, is the useful property of a shortest cycle.
+
+\phantomsection\label{nt:dw416}Fix $v$ outside $C_*$. Choose paths from $v$ to a first vertex of
+$C_*$ and from a last vertex of $C_*$ back to $v$, with all internal
+vertices outside $C_*$. Keep these two paths fixed throughout.
+
+\clearpage\subsection{The three parts of a loop}\label{parts}
+\phantomsection\label{nt:dw421}Join the two paths just selected by following $C_*$ for as long
+as needed. The resulting loop at $v$ has a single zero run of
+length $H$, which can be any sufficiently large integer in a fixed
+residue class modulo $p$. Its total length is $H+u$ with $u$
+constant. We call the run the marker. Inserting one more trip
+around $C_*$ extends the run from $H$ to $H+p$.
+
+\phantomsection\label{nt:dw428}Choose a positive integer $B_0$ with all entries of $B^{B_0}$
+positive, and fix
+\[
+          b=B_0+2,\qquad P=16b .
+\]
+\phantomsection\label{nt:dw433}Choose a fixed length $t\ge b$ admitting at least $P$ distinct
+loops at $v$, and designate $P$ of them as tags. Number them by
+$\Z/P\Z$. The use of the tags in \linksec{surgery} is to keep
+changes of words separated.
+
+\phantomsection\label{nt:dw438}For a large integer $n$, take $H$ to be the first admissible
+length at least $\ceil{\log_\lambda n}+K$, with $K$ a sufficiently
+large fixed integer. Each basic word will be a concatenation
+\begin{equation}\label{parts-eq}
+       \underbrace{\text{marker loop}}_{H+u}\quad
+       \underbrace{\text{tag loop}}_{t}\quad
+       \underbrace{\text{data loop}}_{m=n-H-u-t}.
+\end{equation}
+The data loops are required to have all zero runs shorter than $H$.
+The tags have this property automatically for large $n$. Since every
+loop starts with $v$, no zero run straddles a join.
+
+\begin{center}
+\begin{tikzpicture}[x=.965cm,y=.85cm,txt]
+ \fill[sky] (0,0) rectangle (4.45,.9);
+ \fill[mint] (4.45,0) rectangle (6.35,.9);
+ \fill[peach] (6.35,0) rectangle (13.15,.9);
+ \fill[navy] (.7,.18) rectangle (3.95,.72);
+ \node[text=white] at (2.325,.45){$H$ cycle symbols};
+ \node at (5.4,.45){tag};
+ \node at (9.75,.45){data};
+ \foreach \x in {0,4.45,6.35,13.15}{
+  \draw[navy] (\x,-.07)--(\x,.97);
+  \node[below] at (\x,-.12){$v$};}
+ \draw[<->,navy] (0,1.38)--(13.15,1.38);
+ \node[fill=white] at (6.575,1.38){$n$ edges};
+ \node[below] at (5.4,-.71){$P$ choices};
+ \node[below] at (9.75,-.71){$\gg_X \lambda^n/n$ choices};
+\end{tikzpicture}
+\end{center}
+\figline{fig:parts}{The three loops use a common base vertex.
+The rightmost $v$ belongs to the next copy. The long marker costs
+only a factor comparable with $n$ in the count of available words.}
+
+The marker has a prescribed position and occurs only once cyclically.
+Consequently each basic word has least period $n$, and two different
+basic words cannot be rotations of one another. In particular their
+pointed rotations are all distinct.
+
+\clearpage\subsection{Enough data in one connected component}\label{component}
+\phantomsection\label{nt:dw478}Consider the undirected graph on allowed data loops. Two loops are
+adjacent when their lists of vertices differ only inside one interval
+of at most $b$ consecutive positions. Use the linear order on the
+data portion in \eqref{parts-eq}. The endpoints of a path, including
+its omitted terminal vertex, are fixed.
+
+\begin{lemma}\label{many}
+\phantomsection\label{nt:dw485}For all sufficiently large $n$ this graph has a connected component
+with at least $c_0\lambda^n/n$ vertices, for some $c_0>0$ independent
+of $n$.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{nt:dw490}Fix a reference loop $z$ of length $m$ whose zero runs are bounded
+independently of $m$. Indeed we may concatenate loops at $v$ of two
+fixed consecutive lengths, available by \eqref{PF}. Every sufficiently
+large $m$ is a nonnegative combination of those lengths. Let $R$ be
+the resulting fixed bound on the length of zero runs in $z$.
+
+\phantomsection\label{nt:dw496}Call a data loop typical if every zero run has length less than
+$r=H-b-R$. For a run of length $r$ at a fixed starting position
+there are at most $p$ choices of the run. The two remaining paths
+can be filled in at most $C^2\lambda^{m-r+1}$ ways by \eqref{PF}.
+\phantomsection\label{nt:dw500}Thus the proportion of loops failing the stronger condition is at
+most $C_1 m\lambda^{-H+b+R}$, less than $1/2$ if $K$ is sufficiently
+large. There are $\gg_X\lambda^m\gg_X\lambda^n/n$ typical loops.
+
+\phantomsection\label{nt:dw504}Let $w$ be typical. For $0\le j\le m-B_0$, follow $z$ through its
+vertex at time $j$, take a path of $B_0$ edges to the vertex
+$w_{j+B_0}$ and then follow $w$. A zero run spanning the join uses at most $R$ vertices of
+$z$, at most $B_0-1$ internal vertices of the joining path, and
+fewer than $r$ vertices of $w$. Its length is therefore less
+than $H$.
+
+Consecutive interpolating loops agree outside an interval of length
+at most $B_0+1$. The first is one local change from $w$, and the last
+is one local change from $z$, allowing an empty change. Thus all
+typical loops are in the same component.
+\end{proof}
+
+\clearpage\section{Joining cycles without losing the position}\label{surgery}
+\phantomsection\label{nt:dw518}For a basic word $w$ regard $(w,0),\ldots,(w,n-1)$ as vertices of
+a directed cycle, each pointing to the next phase modulo $n$. The
+letter at $(w,i)$ is $w_i$. We want a single tour visiting the
+vertices of many such cycles. A transition to a different word must
+also preserve the legality of the output string.
+
+\begin{lemma}[Tour]\label{tour}
+\phantomsection\label{nt:dw525}There are constants $c_2>0$ and $J\in\N$ such that for all large $n$
+and every integer
+\[
+             1\le\ell\le c_2\lambda^n/n
+\]
+there is a legal cyclic word $W$ of length $\ell n$ with the
+following properties.
+\begin{enumerate}
+\item Its $\ell n$ cyclic windows of length $n+J$ are distinct.
+\item The markers of length $H$ occur at the same fixed phase modulo
+$n$, once in each length-$n$ portion. All other zero runs are shorter.
+One can extend any selection of these markers by $p$ symbols, also
+independently in different repetitions of $W$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:dw542}Take a spanning tree in the data component of Lemma~\ref{many}.
+Over each data vertex put the $P$ copies given by the choices of
+tag. Join them in a path. The ends of each of these edges differ
+only in the tag interval, of length $t$. Call its right endpoint
+$j_*$, using half-open intervals in $[0,n)$.
+
+\phantomsection\label{nt:dw548}For each edge of the data tree, take the smallest interval containing
+the changes, in the coordinates of the full basic word. Its right
+endpoint is some $j\in(j_*,n]$. Join just the two copies bearing
+tag $j\bmod P$. The two words agree outside $[j-b,j)$. The result
+is a tree, since contracting each path of tags yields the original
+tree and there is only one joining edge over each original edge.
+The labels $j$ and $j_*$ record at which phase to make the changes.
+
+By taking the first $\ell$ vertices in a rooted tree order with
+parents preceding children we obtain a connected subtree of exactly
+the desired size. We shall use its $\ell$ basic words. Decreasing
+$c_2$ if necessary, Lemma~\ref{many} guarantees enough of them.
+
+\clearpage
+\begin{center}
+\begin{tikzpicture}[x=1.42cm,y=.81cm,txt]
+\foreach \x/\name in {0/u,2.2/v,4.4/w,6.6/z}{
+ \node[above] at (\x,3.57){data $\name$};
+ \draw[navy!55,line width=.8pt] (\x,0)--(\x,3);
+ \foreach \y in {0,1,2,3}{\filldraw[fill=sky,draw=navy] (\x,\y) circle(3pt);}
+}
+\foreach \x/\z/\y/\index in {0/2.2/1/1,2.2/4.4/3/3,4.4/6.6/1/1}{
+ \draw[sea,line width=1.45pt] (\x,\y)--(\z,\y);
+ \node[above,text=sea,font=\scriptsize] at ({(\x+\z)/2},\y+.05){$j\equiv\index$};
+}
+\foreach \y in {0,1,2,3}{\node[anchor=east,font=\scriptsize] at (-.27,\y){tag $\y$};}
+\end{tikzpicture}
+\end{center}
+\figline{fig:tags}{A schematic tree using four tags for display.
+Vertical edges change the tag. Horizontal edges change the data within
+a short interval whose end determines the tag. The proof uses $16b$ tags.}
+
+\head{Transpositions.}
+\phantomsection\label{nt:dw581}Start with the $\ell$ disjoint cycles. For each edge bearing label
+$j$ between words $w,w'$, transpose the current successors of
+$(w,j-1)$ and $(w',j-1)$. Use $j=n$ for the transition through
+phase zero. This operation joins two cycles whenever they were
+disjoint. Inductively, the cycles after each operation correspond
+exactly to the components of the forest of edges already used.
+Thus the final permutation consists of one cycle.
+
+The phase still advances by one at every step. At any phase $j$,
+the successive transpositions permute destinations only within
+components of the edges of that label. In such a component every
+word agrees off the same interval, of length $t$ just before $j_*$
+for tag changes and of length at most $b$ just before $j$ for
+data changes. For the latter we use the common containing interval
+$[j-b,j)$. All data changes preserve the tag. This observation is
+needed when three or more edges use the same phase.
+
+\phantomsection\label{nt:dw598}Start the tour at phase zero and read the letters in order to obtain
+$W$. Think of a transition at time $s$ as replacing the current
+periodic word just before reading the letter at $s$. On the common
+calendar, the replacement can alter only residues represented in
+$[s-r,s)$ modulo $n$, with $r=t$ or $b$ as appropriate.
+
+\clearpage
+\head{Reading after a change.}
+\phantomsection\label{nt:dw606}At time $i$ take as reference the basic word then being read,
+pointed at its current phase. For $i<s<i+n$, a change at $s$
+can affect the portion still to be read before $i+n$ only at
+positions in $[s+n-r,s+n)$. All earlier representatives of its
+change interval are in the past. Thus every readout of length
+$n-t$ agrees with its reference. In particular the emitted word
+is legal, since every adjacent pair is legal. Markers occur exactly
+as claimed since $H+2\le n-t$, and every basic word has the same
+marker position. Inserting whole trips around $C_*$ preserves
+all transitions.
+
+\phantomsection\label{nt:dw617}Call a start $i$ bad if a change at $s$ of size $r$ has
+$i\in[s-r,s)$. At every other start the whole length-$n$ window
+is the pointed rotation of its reference word. Indeed a later
+change could affect it only if $s-i<r$, which the definition
+excludes. The interval convention may mark one superfluous position.
+
+\begin{center}
+\begin{tikzpicture}[x=.92cm,y=1cm,txt]
+ \fill[sky] (0,0) rectangle (11,.64);
+ \fill[peach] (1,0) rectangle (3,.64);
+ \fill[peach] (12,0) rectangle (14,.64);
+ \draw[navy,thick] (0,0)--(14.2,0);
+ \foreach \x/\lab in {0/i,1/s-r,3/s,11/i+n,12/s+n-r,14/s+n}{
+  \draw[navy] (\x,-.06)--(\x,.69);
+  \node[below,font=\scriptsize] at (\x,-.06){$\lab$};}
+ \node[above,sea] at (3,1.15){change};
+ \draw[flow] (3,1.15)--(3,.7);
+ \draw[<->,rust] (2,.89)--(13,.89);
+ \node[fill=white,text=rust] at (7.5,.89){one period};
+ \node[font=\scriptsize] at (2,.32){past};
+ \node[font=\scriptsize] at (13,.32){next};
+\end{tikzpicture}
+\end{center}
+\figline{fig:read}{Here $s-i>r$. The already emitted symbols are
+unchanged and the next copy of the change interval lies beyond
+the readout. The same argument applies successively to every change.}
+
+\phantomsection\label{nt:dw644}Fix $J=16(t+b+P)$ and take $n>J+2t$. In $J$ consecutive positions
+there are at most
+\begin{equation}\label{sparse}
+                  t+b\big(J/P+3\big)<J/2
+\end{equation}
+bad starts. To see this, enlarge the interval at its right end by
+$t$ when looking for tag changes. At most one tag phase is met.
+For data changes it suffices to enlarge by $b$. Split the enlarged
+interval at its possible tag phase and at its possible phase zero.
+Inside each piece the tag is constant and all data changes lie in
+one residue class modulo $P$ in the phase coordinate.
+
+\clearpage
+\phantomsection\label{nt:dw657}For precision, place the $j=n$ transition on the side with phases
+ending at $n$. The occupied phases for data changes lie strictly
+after $j_*$ and at most at $n$. There are at most two such portions
+in any interval of length $J+b<n$. In each portion of length $u'$
+there are at most $u'/P+1$ data changes. Their total number is
+bounded by $(J+b)/P+2\le J/P+3$, proving \eqref{sparse}.
+
+\head{A common offset.}
+\phantomsection\label{nt:dw665}For any two proposed starts, mark the offsets $0,\ldots,J-1$
+which are bad at each of them. Each row loses less than half.
+Some offset is good in both. If the length-$(n+J)$ windows were
+equal, the length-$n$ windows at this offset would be identical
+pointed rotations. The unique marker and the distinct tag and data
+choices identify the basic word and phase. The tour visits that
+vertex exactly once, so the two starts agree modulo $\ell n$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=.64cm,y=.85cm,txt]
+ \foreach \y/\lab in {0/i',1/i}{
+  \node[anchor=east] at (-.3,\y+.28){$\lab$};
+  \foreach \x in {0,...,17}
+   \filldraw[fill=sky,draw=white] (\x,\y) rectangle +(1,.56);
+ }
+ \foreach \x in {1,2,6,7,8,13,14}
+   \filldraw[fill=rust!65,draw=white] (\x,1) rectangle +(1,.56);
+ \foreach \x in {0,3,4,10,11,12,16}
+   \filldraw[fill=rust!65,draw=white] (\x,0) rectangle +(1,.56);
+ \draw[sea,very thick,rounded corners=1pt] (9,-.08) rectangle (10,1.64);
+ \node[above,text=sea] at (9.5,1.75){common good offset};
+ \draw[<->] (0,-.28)--(18,-.28);
+ \node[below] at (9,-.35){$J$ possible offsets};
+\end{tikzpicture}
+\end{center}
+\figline{fig:common}{Each red interval records positions at which
+the first $n$ letters could fail to identify the original pointed
+cycle. A shared unmarked column suffices.}
+
+\head{Why the tags matter.}
+A directed change may affect a bounded number of nearby starts.
+Bounding the \emph{total} number of changes would only give a density
+estimate on the entire tour. We need a bound in every interval of
+fixed length, since both starts are arbitrary. Selecting the tag
+from the end of the altered interval makes this local estimate
+independent of both $n$ and the degree of the tree.
+
+\clearpage\section{Changing the length of the tour}\label{decode}
+\phantomsection\label{nt:dw704}Cut $W$ just before the first marker loop, at the exterior vertex
+$v$ of phase zero. A \emph{lap} is a copy of this cut word in which
+some of the $\ell$ markers are extended from $H$ to $H+p$. We index
+the markers from $1$ through $\ell$ in their order of occurrence.
+Laps may be concatenated in any order.
+
+\phantomsection\label{nt:dw710}Set $L=n+J+3p$. Take $n$ so large that $L<2n-H-p$.
+A window of length $L$ intersects at most two marker runs, since
+the distance from the beginning of one such run to the beginning
+of the second following run is at least $2n$.
+
+\begin{lemma}[Decoding]\label{decoding}
+\phantomsection\label{nt:dw716}For any concatenation of laps, a length-$L$ window determines a
+position modulo $|W|$ on the original tour. Its positions within
+any single lap are distinguishable. Furthermore, suppose that
+for each $j$ the numbers of extensions among the first $j$ markers
+in any two laps differ by at most $B'$. Equal windows in those
+laps then have offsets from their respective lap beginnings differing
+by at most $(B'+1)p$.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{nt:dw725}In the visible marked window, shorten by $p$ each zero run whose
+visible length is greater than $H$. Do this also for runs at the
+two ends. In the actual vertex string delete the first $p$ letters
+of each such run. The remaining string is a contiguous piece of
+the infinite repetition of the original $W$. We verify the assertion
+for partial runs, where one cannot tell in advance whether the
+marker has been extended.
+
+A complete run longer than $H$ is an extended marker. Shortening
+it preserves all adjacencies because its symbols follow $C_*$.
+For a leading fragment, align what remains with the \emph{end} of
+the original run. For a trailing fragment, align it with the
+\emph{beginning}. In both cases the result fits, since at most $H$
+letters remain. The first and last vertices of an extended marker
+are the same as those of the original marker. Periodicity along
+$C_*$ gives the required agreement, also when only part of a
+period is visible. A shorter run outside a marker is left alone.
+No window lies inside a single run.
+
+\clearpage
+\phantomsection\label{nt:dw745}At least $L-2p\ge n+J$ symbols remain. The first $n+J$ of them
+therefore identify a unique starting position in $W$ by
+Lemma~\ref{tour}. Call it the decoded position.
+
+\phantomsection\label{nt:dw749}An offset in a lap equals the decoded position, numbered from the
+cut, plus $p$ times the number of preceding extensions, with a
+possible additional $p$ inside an extended marker. Indeed if the
+visible leading fragment has length $u'$, its surviving length is
+$u'-p$ for $u'>H$ and $u'$ otherwise. This proves the bound
+$(B'+1)p$. The cut is outside every marker, so there is no ambiguity
+about the lap containing the start.
+
+If the decoded position is in a marker, equal windows in the same
+lap have the same remaining length in that marker, visible before
+the next exterior symbol. They have the same actual offset.
+Elsewhere there is just one position in that lap above the decoded
+position. This proves injectivity within each lap, including for
+windows crossing the next cut.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=.63cm,y=1cm,txt]
+ \foreach \y/\lab in {2.2/extended,1.1/visible,0/decoded}{
+  \node[anchor=east] at (-.25,\y+.23){\lab};}
+ \foreach \x in {0,...,11}{
+  \filldraw[fill=mint,draw=white] (\x,2.2) rectangle +(1,.5);}
+ \foreach \x in {2,...,11}{
+  \filldraw[fill=mint,draw=white] (\x,1.1) rectangle +(1,.5);}
+ \foreach \x in {2,3,4}{
+  \filldraw[fill=rust!60,draw=white] (\x,1.1) rectangle +(1,.5);}
+ \foreach \x in {3,...,11}{
+  \filldraw[fill=sky,draw=white] (\x,0) rectangle +(1,.5);}
+ \draw[navy,thick] (12,-.14)--(12,2.94);
+ \foreach \y in {0,1.1,2.2}{
+  \node[anchor=west,font=\scriptsize] at (12.12,\y+.24){exterior};}
+ \draw[<->,rust] (2,1.82)--(5,1.82);
+ \node[text=rust,fill=white,inner sep=1pt] at (3.5,1.82){$p$};
+ \draw[sea,very thick] (5,-.08) rectangle (12,.58);
+ \draw[flow] (7.2,1.06)--(7.2,.63);
+\end{tikzpicture}
+\end{center}
+\figline{fig:decode}{A leading fragment with $H=9$, $p=3$ and
+ten visible cycle letters. Removing three leaves the last seven
+of the original nine. A fragment of eight would keep all eight.
+The end, marked by the vertical line, anchors the comparison.}
+
+The rule uses only membership in $C_*$ and the visible vertex
+string. It needs neither a phase in the lap nor a list of the
+extended markers. This is why it can be applied to two equal
+windows before their positions are known.
+
+\clearpage\subsection{Every sufficiently large circumference}\label{periodproof}
+\begin{proof}[Proof of Theorem~\ref{period}]
+\phantomsection\label{nt:dw798}Given $N$ large, choose the smallest sufficiently large $n$ relatively
+prime to $p$ with $c_2\lambda^n\ge N$. The residue class $1\bmod p$
+is always available, so
+\[
+              n=\frac{\log N}{h}+O_X(1).
+\]
+\phantomsection\label{nt:dw804}Let $\ell$ be the largest integer at most $N/n$ with
+$n\ell\equiv N\pmod p$. Such an integer exists for large $N$, and
+\[
+ 0\le r=\frac{N-n\ell}{p}<n,\qquad
+ n<\ell\le c_2\lambda^n/n .
+\]
+The first bound uses the spacing $p$ between solutions for $\ell$.
+The second holds since $N/n$ grows faster than $n$.
+
+Obtain $W$ from Lemma~\ref{tour} and extend any $r$ of its $\ell$
+markers. Repeat the resulting lap of length $N$ periodically.
+Lemma~\ref{decoding} distinguishes every position within the lap.
+The required length is $n+J+3p$, which proves the upper bound in
+the graph presentation and hence in the original shift.
+\end{proof}
+
+\head{A graph formulation.}
+\phantomsection\label{nt:dw821}Let $G_L$ have vertices $\LL_L(X)$ and edges given by the occurring
+$(L+1)$-words with the indicated prefix and suffix. For all sufficiently
+large $L$ this is a presentation of $X$. A simple directed cycle
+of length $N$ gives exactly a periodic point with $N$ different
+length-$L$ windows in its period. Conversely every such point traces
+a simple cycle.
+
+\begin{corollary}\label{cyclegraph}
+\phantomsection\label{nt:dw829}There are $c>0$ and $N_0$ depending only on $X$ such that for
+every sufficiently large $L$ the graph $G_L$ contains a simple
+directed cycle of each length $N_0\le N\le c\lambda^L$.
+\end{corollary}
+\begin{proof}
+\phantomsection\label{nt:dw834}Choose $C$ with $b_X(N)\le\log_\lambda N+C$ for $N\ge N_0$
+and take $c=\lambda^{-C}$. Distinct shorter windows remain distinct
+on extending them.
+\end{proof}
+For each of the finitely many smaller periods, a point of that
+least period gives a simple cycle whenever $L$ is at least its
+period. The only small lengths permanently absent are those that
+never occur as least periods in $X$.
+
+\clearpage\section{Avoiding the prescribed distances}\label{choice}
+\phantomsection\label{nt:dw844}We prove Theorem~\ref{main}. First isolate the only estimate involving
+the actual values in $D$. For $x\in\R$ write
+$\brun{x}=\min_{j\in\Z}|x-j|$.
+
+\begin{lemma}\label{clock}
+\phantomsection\label{nt:dw849}If $A>100pM$, there is a rational $\beta\in[A,2A]$ such that
+\begin{equation}\label{condition}
+              |d-r\beta|>4p\qquad(d\in D,\ r\in\N).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\phantomsection\label{nt:dw855}For $d<A-4p$ the inequality is automatic. For the remaining $d$
+we have $d\ge A/2$. Put $I=[1/(2A),1/A]$. If $\beta=1/\alpha$
+with $\alpha\in I$ violates \eqref{condition} at $d$, then
+$\brun{d\alpha}\le4p/A$.
+\phantomsection\label{nt:dw859}This excludes intervals of length at most $8p/(Ad)$ around the
+points $j/d$. The number meeting $I$ is at most $d/(2A)+2$,
+by enlarging $dI$ by $4p/A$ on either side. The excluded fraction
+of $I$ is at most
+\[
+          2A\frac{8p}{Ad}\left(\frac{d}{2A}+2\right)
+          =\frac{8p}{A}+\frac{32p}{d}
+          \le\frac{72p}{A}.
+\]
+After summing over $D$ the remaining set contains an open interval,
+since only finitely many closed intervals were removed. Take a
+rational $\alpha$ there.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.68cm,txt]
+ \foreach \y/\gap/\off/\wid in {2/3.8/1.2/.31,1/2.3/.3/.19,0/1.3/.62/.106}{
+  \draw[navy!60] (0,\y)--(11.9,\y);
+  \begin{scope}
+  \clip (0,\y-.22) rectangle (11.9,\y+.22);
+  \foreach \k in {0,...,10}{
+   \fill[rust!73] ({\off+\k*\gap-\wid},\y-.16) rectangle ({\off+\k*\gap+\wid},\y+.16);}
+  \end{scope}}
+ \foreach \y/\d in {2/1,1/2,0/3}{\node[anchor=east] at (-.2,\y){$d_{\d}$};}
+ \draw[sea,very thick] (3,-.45)--(3,2.48);
+ \node[below,text=sea] at (3,-.45){$\alpha$};
+ \draw[navy] (0,-.36)--(0,2.36) (11.9,-.36)--(11.9,2.36);
+\end{tikzpicture}
+\end{center}
+\figline{fig:interval}{Schematic exclusions in the reciprocal
+parameter. As $d$ increases the intervals become more numerous
+and proportionally narrower. A common gap gives the required choice.}
+
+\clearpage\subsection{Two lap lengths and many independent choices}\label{timing}
+\phantomsection\label{nt:dw893}Fix $0<a<c_2/4$. Take $n$ to be the smallest sufficiently large
+multiple of $p$ for which
+\[
+                A=a\lambda^n>100pM .
+\]
+\phantomsection\label{nt:dw898}The lower cutoff on $n$ is a constant depending only on $X$.
+Thus $n=h^{-1}\log M+O_X(1)$. Use $\beta$ from Lemma~\ref{clock}
+and put
+\[
+ Q=p\floor{\beta/p},\qquad
+ \ell=\text{a nearest integer to }\frac{Q}{n+p/2},\qquad
+ r=\frac{Q-\ell n}{p}.
+\]
+\phantomsection\label{nt:dw906}Here $r$ is an integer because $p\mid n$. For large $n$,
+\[
+ \ell\sim\frac{\beta}{n},\qquad
+ 1\le\ell\le c_2\lambda^n/n,\qquad
+ |r-\ell/2|\le\frac{n+p/2}{2p}.
+\]
+In particular $\ell/3<r<2\ell/3$. These estimates are uniform in
+the permitted range of $\beta$.
+
+\phantomsection\label{nt:dw915}Take the tour from Lemma~\ref{tour} for this $\ell$. A short lap
+will have exactly $r$ extensions and a long one exactly $r+1$.
+Their lengths are $Q$ and $Q+p$. To leave choices in both, put
+$g=\floor{\ell/4}$. Group the first $2g$ markers into consecutive
+pairs. In each pair extend either member, independently of all the
+other choices. Extend $r-g$ further markers in fixed positions
+among the remaining ones. Reserve one more, used only in a long lap.
+This fits since $r+g+1\le\ell$ for large $\ell$.
+
+\begin{center}
+\begin{tikzpicture}[x=.73cm,y=.86cm,txt]
+ \foreach \y/\lab in {1/short,0/long}{
+  \node[anchor=east] at (-.15,\y+.23){\lab};
+  \foreach \j in {0,...,15}{
+   \filldraw[fill=sky,draw=white] (\j,\y) rectangle +(.93,.46);}
+  \foreach \j in {9,11,12,14}{
+   \fill[navy] (\j,\y) rectangle +(.93,.46);}}
+ \foreach \j in {0,3,5,6}{\fill[sea] (\j,1) rectangle +(.93,.46);}
+ \foreach \j in {1,2,5,7}{\fill[sea] (\j,0) rectangle +(.93,.46);}
+ \foreach \j in {0,2,4,6}{\draw[sea] (\j,1.62)--++(0,.13)--++(1.93,0)--++(0,-.13);}
+ \fill[rust] (15,0) rectangle +(.93,.46);
+ \node[above] at (4,1.8){one from each pair};
+ \node[above] at (11.7,1.65){fixed};
+ \node[below,text=rust] at (14.55,-.15){extra};
+\end{tikzpicture}
+\end{center}
+\figline{fig:pairs}{Sixteen markers with eight or nine extensions.
+Dark cells are extended. A prefix can cut only one of the pairs,
+and at most one optional extension can affect its count.}
+
+\clearpage\subsection{A bounded error over arbitrarily many laps}\label{complete}
+\phantomsection\label{nt:dw946}For $j\in\Z$ prescribe the lap beginnings
+\[
+       T_j=p\floor{j\beta/p}.
+\]
+Consecutive differences are $Q$ or $Q+p$. In the integral case
+$\beta/p\in\Z$ only short laps occur. Place a lap of the required
+length on each $[T_j,T_{j+1})$, retaining all $2^g$ choices there.
+
+\phantomsection\label{nt:dw954}The numbers of extensions in corresponding prefixes of the marker
+lists in any two laps differ by at most two. One unit accounts for
+a cut inside a pair and one for the optional extension. Suppose
+equal windows of length $L=n+J+3p$ start at $i$ and $i+d$ with
+$d\in D$. By Lemma~\ref{decoding} these starts lie in different laps,
+say $j$ and $j+s$ with $s\ge1$. Then
+\[
+ \left|(i+d-T_{j+s})-(i-T_j)\right|\le3p,\qquad
+ \left|T_{j+s}-T_j-s\beta\right|<p .
+\]
+The second inequality follows by subtracting the two rounding
+errors, each in $(-p,0]$. Together they contradict
+Lemma~\ref{clock}. This proves \eqref{avoid}. Since $\beta/p$
+is rational, the schedule of lap lengths is periodic. Making the
+same choices in corresponding laps of a schedule period gives
+a periodic witness.
+
+\head{Entropy.}
+\phantomsection\label{nt:dw972}In each lap, the first marker at which two choice lists differ
+gives distinct vertex words. At the end of the shorter run one
+word exits $C_*$ while the other continues. Every assignment on a
+finite set of laps extends to a full legal point. In any interval
+$[0,m)$ there are at least $\floor{m/(Q+p)}$ entire laps.
+Their prescribed boundaries are independent of all the pair choices,
+so
+\[
+ \hc(X(D,L))\ge \frac{g\log 2}{Q+p}
+              \gg_X \frac1n
+              \gg_X \frac1{\log(2M)} .
+\]
+Here entropy is the limit of $m^{-1}\log|\LL_m|$, which exists
+by subadditivity. The same restriction persists on increasing
+the window length. Adjusting the additive constant and returning
+to the original alphabet proves Theorem~\ref{main}.
+\hfill$\square$
+
+\clearpage\section{Proof of the invariant bounds}\label{appinv}
+\subsection{The lower bound and a sparse set of offsets}\label{ruler}
+\phantomsection\label{nt:dw992}An infinite forward-invariant scrambled set contains a point with
+infinite forward orbit. In detail, two different periodic points
+cannot be close at all scales, since their joint orbit is finite
+and avoids the diagonal. A periodic orbit in the set is therefore
+a single fixed point. If all points were eventually periodic they
+would all have the same eventual constant future, contradicting
+separation. The argument also works for centered windows in a
+two-sided shift.
+
+\phantomsection\label{nt:dw1001}Choose such an $x$. Put $m=\floor{k/2}$ and take the offsets
+\[
+ U=\{0,1,\ldots,m\}\ \cup\ \{m,2m,\ldots,m^2\}.
+\]
+\phantomsection\label{nt:dw1005}There are $2m$ of them. Every $1\le d\le m^2$ is a positive
+difference in $U$, by writing $d=jm-r$ with $1\le j\le m$
+and $0\le r<m$. Complete the shifted points to an order-$k$ tuple,
+adding a further distinct point if needed.
+
+\begin{center}
+\begin{tikzpicture}[x=.7cm,y=1cm,txt]
+ \draw[navy] (0,0)--(16,0);
+ \foreach \j in {0,...,16}{\draw[navy] (\j,-.055)--(\j,.055);}
+ \foreach \j in {0,1,2,3,4,8,12,16}{
+  \filldraw[fill=mint,draw=sea] (\j,0) circle(3pt);
+  \node[below] at (\j,-.16){$\j$};}
+ \draw[<->,rust,thick] (1,.53)--(12,.53);
+ \node[fill=white,text=rust] at (6.5,.53){$11=12-1$};
+ \draw[<->,navy] (3,1.02)--(16,1.02);
+ \node[fill=white] at (9.5,1.02){$13=16-3$};
+\end{tikzpicture}
+\end{center}
+\figline{fig:ruler}{With eight translates, every distance from
+one through sixteen occurs between two marked offsets.}
+
+\phantomsection\label{nt:dw1026}A set of upper density one contains arbitrarily long consecutive
+runs. Otherwise every interval of some fixed length would contain
+a missed position. Take a run of good starts $[a,a+2m^2+1)$
+for separation. For any pair of starts
+$i<i+d$ in $[a+m^2,a+2m^2]$, write $d=u'-u$ with $u,u'\in U$.
+At time $i-u$ in the run, the translates $\sh^u x$ and
+$\sh^{u'}x$ have different windows. Hence all $m^2+1$ length-$L$
+words starting in that interval are distinct. Counting words gives
+\[
+             m^2+1\le C\lambda^L,
+\]
+which is the desired lower bound.
+
+\clearpage\subsection{Separating labels with repeated base points}\label{labels}
+\phantomsection\label{nt:dw1040}A point in the invariant set we construct will be specified by a
+binary sequence $\omega\in\{0,1\}^{\N}$ and a shift $a\ge0$.
+The same sequence may occur with several different shifts. Write
+$z(\omega)$ for the point before shifting.
+
+\phantomsection\label{nt:dw1045}Consider a finite list of $k$ different labels $(u_i,a_i)$, where
+each $u_i$ is a binary prefix of the same length $r$. Number the
+distinct prefixes in the list by $0,\ldots,j-1$, and write $b_i$
+for the number of $u_i$. Take
+\[
+ K=1+\max_i a_i,\qquad
+ d_i=K b_i+a_i,\qquad
+ D=\{|d_i-d_j|:1\le i<j\le k\}.
+\]
+\phantomsection\label{nt:dw1054}The $d_i$ are distinct, and $|D|\le\binom{k}{2}$.
+Theorem~\ref{main} gives a legal word $y$ on the whole integer
+line with all the corresponding windows distinct at every start.
+Choose a common length $L_k$ for all lists of size $k$ by taking
+$\ceil{h^{-1}\log\binom{k}{2}}+C_X$.
+
+\phantomsection\label{nt:dw1060}On a long interval $[A,B)$ prescribe for each $\omega$ beginning
+with $u_i$ the block
+\[
+ z(\omega)[A,B)=y[K b_i,K b_i+B-A).
+\]
+This is consistent among repeated prefixes. At any time $s\ge A$
+with $s+\max_i a_i+L_k\le B$, the desired windows of the shifted
+points are the windows of $y$ starting at $s-A+d_i$.
+They are pairwise distinct.
+
+\begin{center}
+\begin{tikzpicture}[x=.81cm,y=.67cm,txt]
+ \draw[navy] (0,2)--(14,2);
+ \foreach \x/\lab in {0/0,2/2,4/4,6/6,8/8,10/10,12/12,14/14}{
+   \draw[navy] (\x,1.88)--(\x,2.11);
+   \node[above,font=\scriptsize] at (\x,2.1){$\lab$};}
+ \fill[sky] (0,.56) rectangle (9,1.14);
+ \fill[mint] (5,-.64) rectangle (14,-.06);
+ \foreach \x in {1,4}{\fill[navy] (\x,.53) rectangle +(.14,.65);}
+ \foreach \x in {5,8}{\fill[sea] (\x,-.67) rectangle +(.14,.65);}
+ \node[anchor=east] at (-.23,.85){$u$};
+ \node[anchor=east] at (-.23,-.35){$v$};
+ \node at (6.6,.85){$1,4$};
+ \node at (11.7,-.35){$0,3$};
+\end{tikzpicture}
+\end{center}
+\figline{fig:labels}{Two labels from each of two prefixes, with
+$K=5$. The four marked positions in one source word are
+$1,4,5,8$. Each prefix receives just one block.}
+
+\clearpage\subsection{One dense invariant set for all orders}\label{dense}
+\phantomsection\label{nt:dw1091}Work in a primitive vertex presentation. Passing back to the original
+alphabet changes separation lengths by a constant and preserves
+closeness at all scales. Fix a vertex with a self-loop, corresponding
+to the assumed fixed point. Since the graph is primitive, a fixed
+number $q$ of intervening symbols suffices to join any two nonempty
+legal blocks. For each pair of endpoint vertices choose one such
+bridge once and for all.
+
+\phantomsection\label{nt:dw1099}Construct $z(\omega)$ on successive intervals of positive coordinates.
+Start every branch at the fixed vertex, also using it at all negative
+coordinates in the two-sided case. At stage $r$ take the following
+finite list of tasks.
+\begin{enumerate}
+ \item Give every branch a common block at the fixed vertex.
+ \item For every list in \linksec{labels} with $2\le k\le r$,
+ prefixes of length $r$ and offsets at most $r$, give the indicated
+ branches their separated blocks. Give all other branches a constant
+ block at the fixed vertex.
+ \item For every legal word of length at most $r$ give every branch
+ a block containing that word, for instance a sufficiently long
+ segment of a periodic walk containing it.
+\end{enumerate}
+Use a fresh interval $[A,B)$ for each task and the fixed bridges
+in the gaps. Choose $B$ so large that
+\[
+              \frac{A+3r+\max_{2\le k\le r}L_k+q}{B}<\frac1r
+              \qquad(r\ge2).
+\]
+All choices for a given interval depend only on a finite prefix
+of $\omega$, so $z$ is continuous.
+
+\phantomsection\label{nt:dw1122}Any fixed finite tuple of distinct infinite labels $(\omega_i,a_i)$
+eventually has distinct prefix-offset labels at every stage. On
+its separation blocks the lost initial and terminal portions have
+relative size tending to zero. The same holds on the common block
+for every fixed comparison length, including both sides of a
+centered window. Each pair of distinct labels thus gives distinct
+points. The map $\omega\mapsto\sh^a z(\omega)$ is a continuous
+injection for every $a$, and its image is a Cantor set.
+The union over $a\ge0$ is forward invariant and dense by the
+word visits, also for cylinders based at negative coordinates.
+This finishes the proof of Theorem~\ref{invariant}.
+\hfill$\square$
+
+\clearpage\subsection{Proof of Corollary~\ref{optimum}}\label{exactproof}
+\head{Necessity of a fixed point.}
+In any infinite forward-invariant set satisfying the tuple condition,
+take a nonfixed point $x$ and its shift. Complete the pair to the
+specified order. Closeness gives arbitrarily long constant words
+in $X$. A constant point then belongs to $X$ by compactness.
+\head{Proof of the exact formula.}
+\begin{proof}
+\phantomsection\label{nt:dw1143}For the lower bound take $x$ with infinite forward orbit as in
+\linksec{ruler}, and apply separation to $(\sh^u x)_{u\in U}$.
+Choose a run $[a,a+R)$ of good starts, with $R$ arbitrarily
+large. For every $i\in[a+\max U,a+R)$ and $d=u-v\in\Delta U$,
+the time $i-v$ is in the run, hence the windows at $i$ and $i+d$
+differ. Translate the middle of this interval to zero and pass to
+a convergent subsequence in the two-sided shift. In the one-sided
+case first choose a two-sided extension of $x$, available by
+mixing. Each fixed comparison is eventually present and survives
+the limit since it concerns finitely many symbols. The limit
+belongs to $X(\Delta U,L)$.
+
+For the upper bound use exactly the list of $k$ offsets $d_i$
+in \linksec{labels}. Its positive difference set admits a witness
+of length $B_X(k)$ by definition and monotonicity in length.
+Use that witness for the task. If a higher-block presentation is
+needed for bridging, take the higher-block lift of the witness
+and project each vertex to its first symbol after concatenation.
+The prescribed interior symbols are unchanged. Closeness and
+distinctness of the final points follow in the original alphabet,
+with exactly the required window length. The visit tasks use
+lifts of legal words as well.
+\end{proof}
+\clearpage\section{Finite comparisons}\label{finite}
+\subsection{Three distances that cost more than three consecutive ones}
+\phantomsection\label{nt:dw1168}For the binary full shift, the repetition of $0011$ separates the
+distances $1,2,3$ at length two. Length one is impossible by counting.
+But for $D=\{1,3,4\}$ one has $a_X(D)=3$.
+
+\phantomsection\label{nt:dw1172}Indeed consider a putative example with window length two. List
+all five-letter words that obey the restrictions wherever both
+windows fit. Join a word to its four-letter suffix followed by
+a new bit whenever the resulting six-letter word still obeys
+the restrictions. Figure~\ref{fig:ten} lists all possibilities.
+There is no directed cycle, so no infinite path. Length three is
+attained by repeating $00011$. Its five cyclic length-three windows
+are pairwise different.
+
+\begin{center}
+\begin{tikzpicture}[txt,
+ word/.style={rounded corners=2pt,draw=navy!50,fill=sky,minimum width=1.58cm,
+              minimum height=.65cm,font=\ttfamily\small}]
+ \node[word] (a) at (0,2.8){00101};
+ \node[word] (b) at (0,0){11010};
+ \node[word,fill=mint] (c) at (3.6,2.8){01010};
+ \node[word,fill=mint] (d) at (3.6,0){10101};
+ \node[word,fill=peach] (e) at (7.3,2.8){10100};
+ \node[word,fill=peach] (f) at (7.3,0){01011};
+ \draw[flow] (a)--(c);\draw[flow] (b)--(d);
+ \draw[flow] (c)--(e);\draw[flow] (d)--(f);
+ \draw[flow] (a)--(f);\draw[flow] (b)--(e);
+ \foreach \s/\v in {0/00110,1/01100,2/10011,3/11001}{
+   \node[word,fill=peach] at (10.48,3.05-1.1*\s){\v};}
+ \draw[navy!35] (8.83,-.66)--(8.83,3.46);
+ \node[below,font=\footnotesize] at (10.48,-.81){isolated};
+\end{tikzpicture}
+\end{center}
+\figline{fig:ten}{All ten legal five-letter words for $D=\{1,3,4\}$
+at length two. Arrows are legal one-bit extensions. Deleting sinks
+removes six vertices, then two, then two.}
+
+\phantomsection\label{nt:dw1204}For general $D$ and a vertex shift, the same test uses vertices
+of length $\max D+L-1$. A legal next symbol is equivalent to a
+legal suffix vertex and the additional comparison of the two
+extreme length-$L$ windows. This gives an exact test, although its
+size can be exponential in $\max D$. Theorem~\ref{main} avoids
+that dependence in the window bound.
+
+\clearpage\subsection{A finite census of distance sets}\label{census}
+\phantomsection\label{nt:dw1212}We compared all $255$ nonempty subsets of $\{1,\ldots,8\}$ on
+each of three graphs. The first is the binary full shift.
+The second is the golden-mean shift forbidding $11$. The third
+has directed cycles of lengths two and three, and no loop.
+
+\begin{center}
+\begin{tikzpicture}[txt,vert/.style={circle,draw=navy,fill=sky,inner sep=3pt}]
+ \foreach \x/\lab in {0/binary,4.5/golden mean,9/no loop}{
+  \node[vert] at (\x,0){$0$};
+  \node[vert] at (\x+1.75,0){$1$};
+  \draw[flow] (\x+.27,.09) to[bend left=27] (\x+1.48,.09);
+  \draw[flow] (\x+1.48,-.09) to[bend left=27] (\x+.27,-.09);
+  \node[below] at (\x+.875,-.73){\lab};}
+ \foreach \x in {0,1.75,4.5}
+   \draw[flow] (\x-.15,.24) .. controls (\x-.69,1.21) and (\x+.69,1.21) .. (\x+.15,.24);
+ \node[vert,fill=mint] at (9.875,1.36){$2$};
+ \draw[flow] (10.6,.24)--(10.04,1.13);
+ \draw[flow] (9.71,1.13)--(9.15,.24);
+\end{tikzpicture}
+\end{center}
+\figline{fig:graphs}{The three graph presentations. A path records
+its vertices. The no-loop example has entropy $\log\lambda$ where
+$\lambda^3=\lambda+1$.}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+$M$ &1&2&3&4&5&6&7&8\\
+\midrule
+Binary, consecutive &1&2&2&3&3&3&3&4\\
+Binary, maximum &1&2&3&3&3&3&4&4\\
+\addlinespace
+Golden mean, consecutive &1&2&3&4&4&4&5&5\\
+Golden mean, maximum &2&3&4&4&5&5&5&5\\
+\addlinespace
+No loop, consecutive &1&1&3&3&5&5&6&6\\
+No loop, maximum &1&3&5&6&6&6&6&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\phantomsection\label{nt:dw1254}Here consecutive means $D=\{1,\ldots,M\}$. A maximum is only
+over $M$-element subsets of the displayed eight distances.
+For example $\{2,3,5,7\}$ attains six on the third graph, while
+four consecutive distances require only three. The table gives
+finite lower bounds on $A_X(M)$. It makes no assertion that
+larger distances could not increase these maxima.
+
+The program \code{distances.py} deletes sinks and extracts a cycle
+in every successful case, checking the resulting periodic word
+directly. For 34 small inputs it also compares existence with a
+separate enumeration of all possible periods up to a bound on
+the number of vertices in the test graph.
+
+\clearpage\subsection{Prescribed periods need not behave monotonically}
+\phantomsection\label{nt:dw1268}For the graph without a loop, a point returns to vertex $0$ by
+one of two paths, of lengths two and three. A primitive period-$11$
+word uses one path of length three and four of length two, or three
+of length three and one of length two. Up to rotation, the resulting
+vertex words are
+\[
+             01201010101,\qquad 01201201201.
+\]
+\phantomsection\label{nt:dw1276}In the first, the length-eight windows at $3$ and $5$ both read
+$01010101$. In the second, the windows at $0$ and $3$ both read
+$01201201$. Indices begin at zero. The eleven length-nine windows
+in each word are distinct. Thus $b_X(11)=9$, while $b_X(12)=7$.
+
+\begin{center}
+\begin{tikzpicture}[x=.46cm,y=.42cm,txt]
+ \foreach \v in {4,6,8,10,12}{
+  \draw[navy!14] (7,\v)--(32,\v);
+  \node[anchor=east] at (6.75,\v){$\v$};}
+ \foreach \j in {7,10,13,16,19,22,25,28,31}
+  \node[below] at (\j,3.6){$\j$};
+ \draw[navy] (7,3.65)--(32,3.65);
+ \draw[navy!65,dashed,thick] plot coordinates {(7,4) (8,5) (9,5) (10,6) (11,6) (12,6) (13,7) (14,7) (15,7) (16,7) (17,8) (18,8) (19,8) (20,8) (21,8) (22,9) (23,9) (24,9) (25,9) (26,9) (27,9) (28,9) (29,10) (30,10) (31,10) (32,10)};
+ \draw[sea,line width=1.05pt] plot coordinates {(7,5) (8,6) (9,7) (10,6) (11,9) (12,7) (13,9) (14,9) (15,8) (16,10) (17,8) (18,9) (19,9) (20,9) (21,10) (22,9) (23,11) (24,10) (25,11) (26,10) (27,10) (28,11) (29,10) (30,11) (31,11) (32,11)};
+ \foreach \x/\y in {7/5,8/6,9/7,10/6,11/9,12/7,13/9,14/9,15/8,16/10,17/8,18/9,19/9,20/9,21/10,22/9,23/11,24/10,25/11,26/10,27/10,28/11,29/10,30/11,31/11,32/11}
+  \fill[sea] (\x,\y) circle (1.75pt);
+ \node[below] at (19.5,2.28){least period $N$};
+ \node[above,text=sea] at (13,12){$b_X(N)$};
+ \node[above,text=navy] at (26,12){counting bound (dashed)};
+\end{tikzpicture}
+\end{center}
+\figline{fig:cycles}{Exact enumeration on the no-loop graph.
+The dashed line gives the first $L$ with $|\LL_L|\ge N$.
+Straight segments connect consecutive integer periods.}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+Period &7&8&9&10&11&12&13&14&15&16&17\\
+\midrule
+Primitive orbits &1&1&1&1&2&2&3&3&4&5&7\\
+Counting bound &4&5&5&6&6&6&7&7&7&7&8\\
+$b_X(N)$ &5&6&7&6&9&7&9&9&8&10&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+\phantomsection\label{nt:dw1314}The enumeration in \code{periods.py} keeps the least rotation of
+each primitive cyclic word. If $u_d$ is the resulting number of
+orbits of least period $d$, it independently checks
+$\sum_{d\mid N}d u_d=\operatorname{tr}(B^N)$ at every tested $N$.
+It covers periods through $16$, $22$ and $32$ on the three graphs
+in Figure~\ref{fig:graphs}, respectively.
+
+\clearpage\subsection{Tests of the joining and decoding arguments}\label{checks}
+\phantomsection\label{nt:dw1322}The file \code{tour.py} tests the construction at $n=2700$ with
+$H=18$, $t=41$, $b=6$, $P=96$ and $J=2288$.
+For each graph it starts with a path through the $96$ tags for one
+data loop, and attaches individual changes in the data as leaves.
+These are finite tests of the operations in the proof. The choices
+of constants for these particular trees are independent of the
+asymptotic counting argument of Lemma~\ref{many}.
+
+For the golden-mean graph the data loop is built from $10$ and
+$100$. For the graph without a loop it is built from $201$ and
+$20101$. In both cases the two pieces alternate. An edit exchanges
+two adjacent pieces, and the attachment tag is selected from the
+last changed position. The program transposes successors, walks the
+resulting permutation and checks each visited pointed word.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity&Golden mean&No loop\\
+\midrule
+Basic cycles &202&162\\
+Length of original tour &545,400&437,400\\
+Starts with a changed $n$-word &702&1,263\\
+Most marked bad starts in $J$ consecutive starts &53&47\\
+Short lap length &545,500&437,560\\
+Long lap length &545,501&437,562\\
+Checks of partial-window decoding &4,884&4,060\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\phantomsection\label{nt:dw1354}The checks cover every start for uniqueness at length $n+J$ in
+the original tour and at $n+J+3p$ in each modified lap repeated
+periodically. The program uses a short checksum to group candidates
+for exact byte comparisons. Equal checksums alone do not decide
+equality. It also compares decoded windows with actual tour segments
+at selected cuts, including crossings between both kinds of lap.
+
+The separate file \code{finite.py} enumerates the obstruction in
+Figure~\ref{fig:ten}, checks the sparse sets of offsets for
+$2\le k\le150$, and compares $17{,}872$ differences of rounded
+starting times with their intended values in rational arithmetic.
+These finite checks supplement the proofs. They give no bound on
+the optimal additive constant for general $X$.
+
+\section*{Open problems}
+These questions are suggested by the arguments above. We give a
+related reference in each case for context.
+
+\head{1. The additive loss.}
+For which mixing vertex shifts is
+$b_X(N)=\min\{L\ge1:|\LL_L(X)|\ge N\}$ for all large $N$?
+For full shifts this follows from \cite{GHS}. Our joins use
+several extra offsets to recover the phase, so the construction
+does not control the exact integer optimum.
+
+\head{2. Entropy at the threshold.}
+For some integer $C$ depending only on $X$, is
+\[
+ \inf_{\substack{D\subset\N\\0<|D|<\infty}}
+ \hc\left(X\left(D,\ceil{h^{-1}\log |D|}+C\right)\right)>0?
+\]
+The simultaneous recurrence condition of \cite{SW} concerns a
+different range of scales. Here our independent choices occur once
+per pair of markers, costing a logarithmic factor in entropy.
+
+\head{3. The worst distance sets.}
+How large can $A_X(M)-\ceil{\log_q(M+1)}$ be on a full shift
+with $q$ letters? Generalized de Bruijn words \cite{GHS} settle
+the consecutive case. The union bound in Lemma~\ref{clock} loses
+the information about overlaps of the excluded intervals that
+would be needed for a small sharp constant.
+
+\head{4. Difference sets of translates.}
+Which sets of $k$ offsets attain $B_X(k)$? How large can the gap
+be from the value obtained by covering a longest initial interval
+of distances with $k$ offsets? In the invariant problem
+\cite{LLX,YS}, the sparse ruler argument counts only that interval
+and ignores the remaining differences.
+
+\head{5. Beyond finite type.}
+For which mixing shifts does $A_X(M)=h^{-1}\log M+O_X(1)$
+hold for bi-infinite witnesses? Graph methods for finite dictionaries
+such as \cite{Moreno} have finite compatibility tests. In a general
+shift a local change preserving every short word can still create
+a long forbidden word. This prevents the successor exchanges in
+\linksec{surgery} from applying directly.
+
+\clearpage
+\section*{Data and software availability}
+All finite examples use graph rules printed in this paper.
+The source of the preprint, the four Python programs and an
+itemized proof audit accompany the
+\href{https://github.com/yspennstate/distinct-windows-prescribed-distances}{public preprint}.
+The programs use Python's standard library and require no downloads
+at execution time. Reproduction instructions and descriptions of
+the outputs are in the accompanying README.
+The research used Math Brain~\cite{MathBrainRepo,MathBrainPaper}; its method is described at \url{https://github.com/yspennstate/math-brain-public}.
+
+\medskip
+\noindent\begin{tabular}{@{}lp{.65\linewidth}@{}}
+\toprule
+File & Main calculation\\
+\midrule
+\code{distances.py} & Distance sets on three small graphs\\
+\code{periods.py} & Primitive orbits and minimum cyclic window length\\
+\code{tour.py} & Successor exchanges, cyclic windows and marker decoding\\
+\code{finite.py} & Ten-state graph, offsets and exact timing checks\\
+\bottomrule
+\end{tabular}
+\medskip
+\section*{Acknowledgments}
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the calculations and the objections raised in the
+audits, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research
+Council (ERC) under the European Union's Horizon Europe research and
+innovation program (grant agreement No.~101041711). It was also supported
+by the Simons Foundation as part of the Collaboration on the Mathematical
+and Scientific Foundations of Deep Learning, by Heights Labs, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19
+and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership.
+Computational resources were provided in part by Google Cloud through
+its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has
+a management role at Convex Nexus Capital. These entities are included
+in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, and directed the work of the agents. Results known before this work are
+those cited in the text; the results stated as new, and their proofs, are new. Over a hundred AI agents, OpenAI Codex
+and Claude (Anthropic), worked on this research program at different times, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
+the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
+the agents before it. For the present paper OpenAI Codex agents (GPT-6) developed the arguments, wrote the manuscript
+and the programs, and ran the finite checks in December 2026; Claude agents checked the typesetting and
+the release PDF. The finite checks are not peer review or formal
+verification. The human author directed and authorized the release of this paper, stands behind every mathematical
+claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem{FOW}
+M.~Fory\'s, P.~Oprocha and P.~Wilczy\'nski,
+\emph{Factor maps and invariant distributional chaos},
+J. Differential Equations \textbf{256} (2014), 475--502.
+\href{https://arxiv.org/abs/1209.2170}{arXiv:1209.2170}.
+
+\bibitem{GHS}
+D.~Gabric, \v S.~Holub and J.~Shallit,
+\emph{Maximal state complexity and generalized de Bruijn words},
+\href{https://arxiv.org/abs/1903.05442}{arXiv:1903.05442} (2019).
+See Corollary~1 in the arXiv version.
+
+\bibitem{LLX}
+J.~Li, J.~L\"u and Y.~Xiao,
+\emph{A dynamical version of the Kuratowski--Mycielski theorem and
+invariant chaotic sets}, Ergodic Theory Dynam. Systems \textbf{39}
+(2019), 3089--3110.
+\href{https://doi.org/10.1017/etds.2017.139}{DOI}.
+
+\bibitem{LO}
+J.~Li and P.~Oprocha,
+\emph{On $n$-scrambled tuples and distributional chaos in a sequence},
+\href{https://arxiv.org/abs/1205.6859}{arXiv:1205.6859} (2012).
+
+\bibitem{LM}
+D.~Lind and B.~Marcus,
+\emph{An Introduction to Symbolic Dynamics and Coding},
+Cambridge University Press, 1995.
+\href{https://doi.org/10.1017/CBO9780511626302.005}{Chapter on entropy}.
+
+\bibitem{Moreno}
+E.~Moreno, \emph{De Bruijn sequences and De Bruijn graphs for
+a general language}, Inform. Process. Lett. \textbf{96} (2005),
+214--219. \href{https://doi.org/10.1016/j.ipl.2005.05.028}{DOI}.
+
+\bibitem{SW}
+V.~Schroeder and S.~Weil,
+\emph{Aperiodic sequences and aperiodic geodesics},
+\href{https://arxiv.org/abs/1206.0551}{arXiv:1206.0551} (2012).
+
+\bibitem{YS}
+Y.~Shmalo, \emph{Invariant chaos at every finite order},
+\href{https://github.com/yspennstate/invariant-chaos-finite-orders/blob/main/invariant.pdf}{research preprint}
+(2026).
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. Zenodo, \url{https://doi.org/10.5281/zenodo.24156239}; \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+
+\clearpage
+\section*{Table of notation}\label{notation}
+\noindent In $[a,b)$ the last integer is $b-1$. Logarithms are natural unless a base is given. The observation length $L$ is distinct from the length $n$ before any joins. The two links in the last column lead to the section and to the passage giving the definition.
+\ifdefined\pdflinkmargin\pdflinkmargin=.25pt\fi
+\setlength{\tabcolsep}{3.6pt}
+\setlength{\LTpre}{3pt}
+\renewcommand{\arraystretch}{1.105}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.215\linewidth}>{\raggedright\arraybackslash}p{.54\linewidth}l@{}}
+\hline
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section and page} \\
+\hline
+\endfirsthead
+\multicolumn{3}{@{}l}{\textbf{Table of notation} (continued)}\\[3pt]
+\hline
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section and page} \\
+\hline
+\endhead
+\hline
+\endfoot
+$x,\ i,\ L$ & Legal sequence, starting index and length of the window. & \mbox{\hyperref[intro]{\S\,\ref*{intro}}\quad\hyperref[nt:dw129]{p.\,\pageref*{nt:dw129}}} \\
+$x[i,i+L)$ & The $L$ symbols beginning at $i$, with $i+L$ excluded. & \mbox{\hyperref[intro]{\S\,\ref*{intro}}\quad\hyperref[nt:dw129]{p.\,\pageref*{nt:dw129}}} \\
+$D,\ d,\ \Z$ & Finite list of distinct forbidden positive distances, one such distance and the integers. & \mbox{\hyperref[intro]{\S\,\ref*{intro}}\quad\hyperref[nt:dw130]{p.\,\pageref*{nt:dw130}}} \\
+$\text{Avoidance}$ & At every integer start, shifting the window by any $d\in D$ changes it. & \mbox{\hyperref[intro]{\S\,\ref*{intro}}\quad\hyperref[nt:dw130]{p.\,\pageref*{nt:dw130}}} \\
+$M$ & Size of the list. The first example forbids $1,\ldots,M$. & \mbox{\hyperref[intro]{\S\,\ref*{intro}}\quad\hyperref[nt:dw136]{p.\,\pageref*{nt:dw136}}} \\
+$X$ & Mixing shift of finite type specified by finitely many forbidden words. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:dw158]{p.\,\pageref*{nt:dw158}}} \\
+$h$ & Positive topological entropy of $X$, measured with natural logarithms. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:dw155]{p.\,\pageref*{nt:dw155}}} \\
+$\lambda=e^h$ & Exponential growth factor for the number of legal words as their length increases. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:dw158]{p.\,\pageref*{nt:dw158}}} \\
+$\LL_L(X)$ & Words of length $L$ occurring in $X$. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:dw158]{p.\,\pageref*{nt:dw158}}} \\
+$X(D,L),\ \N$ & Subshift of $X$ satisfying avoidance at length $L$, and the positive integers. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:dw158]{p.\,\pageref*{nt:dw158}}} \\
+$\varnothing$ & Empty set. Comparing $X(D,L)$ with this set tests whether any legal sequence achieves avoidance. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:dw158]{p.\,\pageref*{nt:dw158}}} \\
+$a_X(D)$ & Smallest positive length permitting avoidance of $D$ in $X$. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:dw158]{p.\,\pageref*{nt:dw158}}} \\
+$A_X(M),\ \lvert D\rvert$ & Supremum of these lengths over lists of size $M$, and the number of entries in $D$. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:dw158]{p.\,\pageref*{nt:dw158}}} \\
+$+\infty$ & Value of the minimum if no length works. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:dw165]{p.\,\pageref*{nt:dw165}}} \\
+$C_X,\ c_X$ & Positive constants depending only on the fixed shift and its presentation. $C_X$ can be an integer. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:dw170]{p.\,\pageref*{nt:dw170}}} \\
+$\log$ & Natural logarithm, used here to measure the entropy bound in terms of the number of distances. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:dw170]{p.\,\pageref*{nt:dw170}}} \\
+$\hc$ & Topological entropy, here applied to the restricted shift. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:dw170]{p.\,\pageref*{nt:dw170}}} \\
+$\ceil{\log M/h},\ O_X(1)$ & Round the ratio up to the nearest integer. The error term is bounded by a constant depending on $X$. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:dw170]{p.\,\pageref*{nt:dw170}}} \\
+$h^{-1}$ & Reciprocal entropy $1/h$, the coefficient of the leading logarithm in the window length. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:dw170]{p.\,\pageref*{nt:dw170}}} \\
+$N,\ b_X(N)$ & Circumference and shortest window distinguishing all $N$ places on a period-$N$ orbit. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:dw181]{p.\,\pageref*{nt:dw181}}} \\
+$C$ & Uniform constant in the upper bound for word counts. & \mbox{\hyperref[results]{\S\,\ref*{results}}\quad\hyperref[nt:dw192]{p.\,\pageref*{nt:dw192}}} \\
+$Q,\ p$ & A fixed circuit length and the extra time taken by a longer traversal. & \mbox{\hyperref[idea]{\S\,\ref*{idea}}\quad\hyperref[nt:dw200]{p.\,\pageref*{nt:dw200}}} \\
+$\beta,\ j,\ r$ & Intended mean lap length, lap index and positive number of laps between matched positions. & \mbox{\hyperref[idea]{\S\,\ref*{idea}}\quad\hyperref[nt:dw232]{p.\,\pageref*{nt:dw232}}} \\
+$A,\ O(p/A)$ & Lower endpoint for the mean lap length, and a bound up to a constant multiple of $p/A$. & \mbox{\hyperref[idea]{\S\,\ref*{idea}}\quad\hyperref[nt:dw239]{p.\,\pageref*{nt:dw239}}} \\
+$q,\ j,\ \log_q$ & Alphabet size, factor length and logarithm to base $q$ in the full shift. & \mbox{\hyperref[related]{\S\,\ref*{related}}\quad\hyperref[nt:dw251]{p.\,\pageref*{nt:dw251}}} \\
+$\text{Generalized de Bruijn}$ & A cyclic word with the largest possible number of distinct factors at each length. & \mbox{\hyperref[related]{\S\,\ref*{related}}\quad\hyperref[nt:dw251]{p.\,\pageref*{nt:dw251}}} \\
+$n$ & Length in overlapping pairs of the periodic block in the binary example. & \mbox{\hyperref[related]{\S\,\ref*{related}}\quad\hyperref[nt:dw263]{p.\,\pageref*{nt:dw263}}} \\
+$\sh,\ \Nzero$ & Left shift and the nonnegative integers. & \mbox{\hyperref[orbits]{\S\,\ref*{orbits}}\quad\hyperref[nt:dw290]{p.\,\pageref*{nt:dw290}}} \\
+$S,\ \ud{S}$ & Set of nonnegative times and the upper limit of its proportions in $[0,N)$. & \mbox{\hyperref[orbits]{\S\,\ref*{orbits}}\quad\hyperref[nt:dw290]{p.\,\pageref*{nt:dw290}}} \\
+$k,\ x_j,\ r$ & Tuple size, point in position $j$ of the tuple and length used to test agreement. & \mbox{\hyperref[orbits]{\S\,\ref*{orbits}}\quad\hyperref[nt:dw295]{p.\,\pageref*{nt:dw295}}} \\
+$\text{Close at all scales}$ & At each length, all windows agree on a set of starts of upper density one. & \mbox{\hyperref[orbits]{\S\,\ref*{orbits}}\quad\hyperref[nt:dw295]{p.\,\pageref*{nt:dw295}}} \\
+$\text{Separation}$ & At the specified length all $k$ windows differ pairwise on a set of starts of upper density one. & \mbox{\hyperref[orbits]{\S\,\ref*{orbits}}\quad\hyperref[nt:dw299]{p.\,\pageref*{nt:dw299}}} \\
+$\text{Scrambling}$ & Both agreement and separation hold for every tuple of $k$ distinct members of the set. & \mbox{\hyperref[orbits]{\S\,\ref*{orbits}}\quad\hyperref[nt:dw303]{p.\,\pageref*{nt:dw303}}} \\
+$\theta,\ d_\theta(x,y)$ & Parameter in $(0,1)$ and the one-sided distance, zero at equality and otherwise $\theta$ to the index of first mismatch. & \mbox{\hyperref[orbits]{\S\,\ref*{orbits}}\quad\hyperref[nt:dw303]{p.\,\pageref*{nt:dw303}}} \\
+$S,\ L_k$ & Dense forward-invariant union of Cantor sets and the common separation length at order $k$. & \mbox{\hyperref[orbits]{\S\,\ref*{orbits}}\quad\hyperref[nt:dw311]{p.\,\pageref*{nt:dw311}}} \\
+$U,\ u,\ v,\ \Delta U$ & Finite set of offsets, two members and the set of strictly positive differences. & \mbox{\hyperref[exact]{\S\,\ref*{exact}}\quad\hyperref[nt:dw330]{p.\,\pageref*{nt:dw330}}} \\
+$B_X(k)$ & Largest $a_X(\Delta U)$ for $k$ offsets, computed in the two-sided extension if needed. & \mbox{\hyperref[exact]{\S\,\ref*{exact}}\quad\hyperref[nt:dw330]{p.\,\pageref*{nt:dw330}}} \\
+$B,\ V$ & Primitive zero-one adjacency matrix and the set of vertices. & \mbox{\hyperref[graph]{\S\,\ref*{graph}}\quad\hyperref[nt:dw378]{p.\,\pageref*{nt:dw378}}} \\
+$m,\ v$ & Number of edges of a path and the base vertex of a loop. & \mbox{\hyperref[graph]{\S\,\ref*{graph}}\quad\hyperref[nt:dw378]{p.\,\pageref*{nt:dw378}}} \\
+$\text{Loop word}$ & The initial vertices of the successive edges, omitting the repeated terminal vertex. & \mbox{\hyperref[graph]{\S\,\ref*{graph}}\quad\hyperref[nt:dw378]{p.\,\pageref*{nt:dw378}}} \\
+$i,\ j,\ (B^m)_{ij}$ & Two vertices and the count of paths of $m$ edges from $i$ to $j$. & \mbox{\hyperref[graph]{\S\,\ref*{graph}}\quad\hyperref[nt:dw385]{p.\,\pageref*{nt:dw385}}} \\
+$\rho(B),\ c,\ C$ & Spectral radius of $B$, and the positive lower and upper factors in the path bounds. & \mbox{\hyperref[graph]{\S\,\ref*{graph}}\quad\hyperref[nt:dw385]{p.\,\pageref*{nt:dw385}}} \\
+$\asymp_X$ & The ratio lies between positive constants depending only on the shift. & \mbox{\hyperref[graph]{\S\,\ref*{graph}}\quad\hyperref[nt:dw391]{p.\,\pageref*{nt:dw391}}} \\
+$s$ & Block length in the graph presentation. A window of $L$ vertices specifies $L+s-1$ original symbols. & \mbox{\hyperref[graph]{\S\,\ref*{graph}}\quad\hyperref[nt:dw397]{p.\,\pageref*{nt:dw397}}} \\
+$C_*,\ p$ & A shortest directed cycle and its length. & \mbox{\hyperref[graph]{\S\,\ref*{graph}}\quad\hyperref[nt:dw407]{p.\,\pageref*{nt:dw407}}} \\
+$0,\ 1,\ u$ & Mark of a vertex on the cycle, mark of one off it, and length of a run marked zero. & \mbox{\hyperref[graph]{\S\,\ref*{graph}}\quad\hyperref[nt:dw411]{p.\,\pageref*{nt:dw411}}} \\
+$v$ & Fixed base vertex chosen off the shortest cycle. & \mbox{\hyperref[graph]{\S\,\ref*{graph}}\quad\hyperref[nt:dw416]{p.\,\pageref*{nt:dw416}}} \\
+$H,\ u$ & Number of consecutive cycle marks in an ordinary marker and the fixed length outside this run in its loop. & \mbox{\hyperref[parts]{\S\,\ref*{parts}}\quad\hyperref[nt:dw421]{p.\,\pageref*{nt:dw421}}} \\
+$\text{Extended marker}$ & A marker with one more trip around the cycle, giving $H+p$ zeros. & \mbox{\hyperref[parts]{\S\,\ref*{parts}}\quad\hyperref[nt:dw421]{p.\,\pageref*{nt:dw421}}} \\
+$B_0,\ b$ & Exponent making every entry of the matrix power positive, and local change span $B_0+2$. & \mbox{\hyperref[parts]{\S\,\ref*{parts}}\quad\hyperref[nt:dw428]{p.\,\pageref*{nt:dw428}}} \\
+$P$ & Number of distinguishable tags, equal to $16b$. & \mbox{\hyperref[parts]{\S\,\ref*{parts}}\quad\hyperref[nt:dw428]{p.\,\pageref*{nt:dw428}}} \\
+$t,\ \Z/P\Z$ & Common tag length and the residues modulo $P$ indexing tag loops. & \mbox{\hyperref[parts]{\S\,\ref*{parts}}\quad\hyperref[nt:dw433]{p.\,\pageref*{nt:dw433}}} \\
+$n,\ K,\ \log_\lambda$ & Length of a basic word, fixed allowance in the marker length and logarithm to base $\lambda$. & \mbox{\hyperref[parts]{\S\,\ref*{parts}}\quad\hyperref[nt:dw438]{p.\,\pageref*{nt:dw438}}} \\
+$m$ & Data length $n-H-u-t$ in a basic word. & \mbox{\hyperref[parts]{\S\,\ref*{parts}}\quad\hyperref[nt:dw438]{p.\,\pageref*{nt:dw438}}} \\
+$\text{Local change}$ & Replacement inside an interval of at most $b$ consecutive positions of the data loop. & \mbox{\hyperref[component]{\S\,\ref*{component}}\quad\hyperref[nt:dw478]{p.\,\pageref*{nt:dw478}}} \\
+$c_0$ & Positive constant independent of $n$ in the lower bound for the component size. & \mbox{\hyperref[component]{\S\,\ref*{component}}\quad\hyperref[nt:dw485]{p.\,\pageref*{nt:dw485}}} \\
+$z,\ R$ & Reference loop and fixed upper bound on the lengths of its zero runs. & \mbox{\hyperref[component]{\S\,\ref*{component}}\quad\hyperref[nt:dw490]{p.\,\pageref*{nt:dw490}}} \\
+$r,\ \text{typical}$ & Threshold $H-b-R$. All zero runs of a typical loop are strictly shorter than $r$. & \mbox{\hyperref[component]{\S\,\ref*{component}}\quad\hyperref[nt:dw496]{p.\,\pageref*{nt:dw496}}} \\
+$C_1,\ \gg_X$ & Fixed factor in the exceptional proportion and a lower bound up to a positive factor depending only on $X$. & \mbox{\hyperref[component]{\S\,\ref*{component}}\quad\hyperref[nt:dw500]{p.\,\pageref*{nt:dw500}}} \\
+$w,\ j,\ w_{j+B_0}$ & Typical loop, time of leaving the reference loop and vertex where the connecting path meets $w$. & \mbox{\hyperref[component]{\S\,\ref*{component}}\quad\hyperref[nt:dw504]{p.\,\pageref*{nt:dw504}}} \\
+$w,\ (w,i),\ w_i$ & Basic word, vertex at phase $i$ on its cycle and the letter carried there. & \mbox{\hyperref[surgery]{\S\,\ref*{surgery}}\quad\hyperref[nt:dw518]{p.\,\pageref*{nt:dw518}}} \\
+$c_2,\ \ell$ & Capacity constant and number of basic cycles chosen, at most $c_2\lambda^n/n$. & \mbox{\hyperref[surgery]{\S\,\ref*{surgery}}\quad\hyperref[nt:dw525]{p.\,\pageref*{nt:dw525}}} \\
+$W,\ J$ & Unextended cyclic tour of length $\ell n$ and the number of offsets used to distinguish starts. & \mbox{\hyperref[surgery]{\S\,\ref*{surgery}}\quad\hyperref[nt:dw525]{p.\,\pageref*{nt:dw525}}} \\
+$j_*$ & First phase after the tag interval, hence the label of a tag change. & \mbox{\hyperref[surgery]{\S\,\ref*{surgery}}\quad\hyperref[nt:dw542]{p.\,\pageref*{nt:dw542}}} \\
+$j,\ j\bmod P$ & Phase just after the last data difference and the residue determining the tag for this edge. & \mbox{\hyperref[surgery]{\S\,\ref*{surgery}}\quad\hyperref[nt:dw548]{p.\,\pageref*{nt:dw548}}} \\
+$w,\ w'$ & Adjacent basic words whose current successors at phase $j-1$ are exchanged. & \mbox{\hyperref[surgery]{\S\,\ref*{surgery}}\quad\hyperref[nt:dw581]{p.\,\pageref*{nt:dw581}}} \\
+$s,\ r$ & Time of a transition and the span of the change, either $t$ or $b$. & \mbox{\hyperref[surgery]{\S\,\ref*{surgery}}\quad\hyperref[nt:dw598]{p.\,\pageref*{nt:dw598}}} \\
+$i,\ \text{reference}$ & Reading time and the basic word pointed at its phase at that time. & \mbox{\hyperref[surgery]{\S\,\ref*{surgery}}\quad\hyperref[nt:dw606]{p.\,\pageref*{nt:dw606}}} \\
+$\text{Bad start}$ & Start in the interval $[s-r,s)$ before a change. A start outside every such interval is good. & \mbox{\hyperref[surgery]{\S\,\ref*{surgery}}\quad\hyperref[nt:dw617]{p.\,\pageref*{nt:dw617}}} \\
+$J=16(t+b+P)$ & Specific number of trial offsets. Fewer than half can be bad at any start. & \mbox{\hyperref[surgery]{\S\,\ref*{surgery}}\quad\hyperref[nt:dw644]{p.\,\pageref*{nt:dw644}}} \\
+$u'$ & Length of a portion in which data changes use a single residue class. & \mbox{\hyperref[surgery]{\S\,\ref*{surgery}}\quad\hyperref[nt:dw657]{p.\,\pageref*{nt:dw657}}} \\
+$\text{Common offset}$ & One of $0,\ldots,J-1$ good at both proposed starts. & \mbox{\hyperref[surgery]{\S\,\ref*{surgery}}\quad\hyperref[nt:dw665]{p.\,\pageref*{nt:dw665}}} \\
+$\text{Lap}$ & One traversal from the cut at phase zero, with a choice of which markers to extend. & \mbox{\hyperref[decode]{\S\,\ref*{decode}}\quad\hyperref[nt:dw704]{p.\,\pageref*{nt:dw704}}} \\
+$L=n+J+3p$ & Window length used to decode a tour after marker extensions. & \mbox{\hyperref[decode]{\S\,\ref*{decode}}\quad\hyperref[nt:dw710]{p.\,\pageref*{nt:dw710}}} \\
+$\lvert W\rvert,\ B'$ & Length of the unextended tour and bound on the difference of extension counts in corresponding prefixes. & \mbox{\hyperref[decode]{\S\,\ref*{decode}}\quad\hyperref[nt:dw716]{p.\,\pageref*{nt:dw716}}} \\
+$\text{Shortening}$ & Deletion of the first $p$ letters of each visible zero run longer than $H$, including end fragments. & \mbox{\hyperref[decode]{\S\,\ref*{decode}}\quad\hyperref[nt:dw725]{p.\,\pageref*{nt:dw725}}} \\
+$\text{Decoded position}$ & Starting place in $W$ determined by the first $n+J$ letters after shortening. & \mbox{\hyperref[decode]{\S\,\ref*{decode}}\quad\hyperref[nt:dw745]{p.\,\pageref*{nt:dw745}}} \\
+$u'$ & Length of the visible leading fragment of a marker. & \mbox{\hyperref[decode]{\S\,\ref*{decode}}\quad\hyperref[nt:dw749]{p.\,\pageref*{nt:dw749}}} \\
+$n$ & Cycle length chosen coprime to $p$ with $c_2\lambda^n\ge N$. & \mbox{\hyperref[periodproof]{\S\,\ref*{periodproof}}\quad\hyperref[nt:dw798]{p.\,\pageref*{nt:dw798}}} \\
+$\ell$ & Largest cycle count with $n\ell\le N$ and $n\ell\equiv N\pmod p$. & \mbox{\hyperref[periodproof]{\S\,\ref*{periodproof}}\quad\hyperref[nt:dw804]{p.\,\pageref*{nt:dw804}}} \\
+$r$ & Number of extended markers needed to reach exactly $N$ symbols. & \mbox{\hyperref[periodproof]{\S\,\ref*{periodproof}}\quad\hyperref[nt:dw804]{p.\,\pageref*{nt:dw804}}} \\
+$G_L$ & Graph with occurring length-$L$ words as vertices. Each occurring word of length $L+1$ joins its prefix to its suffix. & \mbox{\hyperref[periodproof]{\S\,\ref*{periodproof}}\quad\hyperref[nt:dw821]{p.\,\pageref*{nt:dw821}}} \\
+$c,\ N_0$ & Positive factor for the cycle-length upper limit and fixed first circumference guaranteed for large $L$. & \mbox{\hyperref[periodproof]{\S\,\ref*{periodproof}}\quad\hyperref[nt:dw829]{p.\,\pageref*{nt:dw829}}} \\
+$C$ & Additive allowance in $b_X(N)\le\log_\lambda N+C$, giving $c=\lambda^{-C}$. & \mbox{\hyperref[periodproof]{\S\,\ref*{periodproof}}\quad\hyperref[nt:dw834]{p.\,\pageref*{nt:dw834}}} \\
+$x,\ \R,\ \brun{x}$ & A real number, the real line and the distance from $x$ to the nearest integer. & \mbox{\hyperref[choice]{\S\,\ref*{choice}}\quad\hyperref[nt:dw844]{p.\,\pageref*{nt:dw844}}} \\
+$A,\ \beta$ & Lower endpoint greater than $100pM$ and a rational mean in $[A,2A]$. Each $d\in D$ lies more than $4p$ from every positive multiple of $\beta$. & \mbox{\hyperref[choice]{\S\,\ref*{choice}}\quad\hyperref[nt:dw849]{p.\,\pageref*{nt:dw849}}} \\
+$\alpha,\ I$ & Reciprocal $1/\beta$ and its search interval $[1/(2A),1/A]$. & \mbox{\hyperref[choice]{\S\,\ref*{choice}}\quad\hyperref[nt:dw855]{p.\,\pageref*{nt:dw855}}} \\
+$j/d,\ dI$ & Center of an excluded interval and the interval $I$ scaled by $d$. & \mbox{\hyperref[choice]{\S\,\ref*{choice}}\quad\hyperref[nt:dw859]{p.\,\pageref*{nt:dw859}}} \\
+$a,\ n$ & Positive factor less than $c_2/4$ and basic length chosen as a multiple of $p$ with $a\lambda^n>100pM$. & \mbox{\hyperref[timing]{\S\,\ref*{timing}}\quad\hyperref[nt:dw893]{p.\,\pageref*{nt:dw893}}} \\
+$Q,\ \floor{\beta/p}$ & Short lap length $p\floor{\beta/p}$. The brackets round a number down to the greatest integer at most that number. & \mbox{\hyperref[timing]{\S\,\ref*{timing}}\quad\hyperref[nt:dw898]{p.\,\pageref*{nt:dw898}}} \\
+$\ell,\ r$ & A nearest integer to $Q/(n+p/2)$ and number of extensions $(Q-\ell n)/p$ in a short lap. & \mbox{\hyperref[timing]{\S\,\ref*{timing}}\quad\hyperref[nt:dw898]{p.\,\pageref*{nt:dw898}}} \\
+$p\mid n,\ \sim$ & Divisibility of $n$ by $p$, and asymptotic equivalence, meaning that the ratio tends to one. & \mbox{\hyperref[timing]{\S\,\ref*{timing}}\quad\hyperref[nt:dw906]{p.\,\pageref*{nt:dw906}}} \\
+$g,\ 2^g$ & Number of independent marker pairs and number of choices for each lap. & \mbox{\hyperref[timing]{\S\,\ref*{timing}}\quad\hyperref[nt:dw915]{p.\,\pageref*{nt:dw915}}} \\
+$\text{Long lap}$ & Traversal of length $Q+p$ with one reserved extension in addition to the $r$ ordinary ones. & \mbox{\hyperref[timing]{\S\,\ref*{timing}}\quad\hyperref[nt:dw915]{p.\,\pageref*{nt:dw915}}} \\
+$T_j$ & Prescribed starting time $p\floor{j\beta/p}$ of lap $j$. & \mbox{\hyperref[complete]{\S\,\ref*{complete}}\quad\hyperref[nt:dw946]{p.\,\pageref*{nt:dw946}}} \\
+$s$ & Positive difference between the lap indices of two hypothetical matching starts. & \mbox{\hyperref[complete]{\S\,\ref*{complete}}\quad\hyperref[nt:dw954]{p.\,\pageref*{nt:dw954}}} \\
+$T_{j+s}$ & Beginning of the later lap in the comparison of two equal windows. & \mbox{\hyperref[complete]{\S\,\ref*{complete}}\quad\hyperref[nt:dw954]{p.\,\pageref*{nt:dw954}}} \\
+$m,\ \LL_m$ & Length used for the entropy count and the words of that length in the restricted shift. & \mbox{\hyperref[complete]{\S\,\ref*{complete}}\quad\hyperref[nt:dw972]{p.\,\pageref*{nt:dw972}}} \\
+$\text{Forward invariance}$ & Every point of the set stays in the set under the left shift. & \mbox{\hyperref[ruler]{\S\,\ref*{ruler}}\quad\hyperref[nt:dw992]{p.\,\pageref*{nt:dw992}}} \\
+$x,\ m$ & Point with infinite forward orbit and integer part of $k/2$. & \mbox{\hyperref[ruler]{\S\,\ref*{ruler}}\quad\hyperref[nt:dw1001]{p.\,\pageref*{nt:dw1001}}} \\
+$U$ & Union of the offsets from zero to $m$ and the positive multiples of $m$ through $m^2$. & \mbox{\hyperref[ruler]{\S\,\ref*{ruler}}\quad\hyperref[nt:dw1001]{p.\,\pageref*{nt:dw1001}}} \\
+$m^2$ & Greatest offset in $U$. Every positive distance up to this square occurs between two offsets. & \mbox{\hyperref[ruler]{\S\,\ref*{ruler}}\quad\hyperref[nt:dw1005]{p.\,\pageref*{nt:dw1005}}} \\
+$j,\ r$ & Multiple index and remainder in $d=jm-r$ with $0\le r<m$. & \mbox{\hyperref[ruler]{\S\,\ref*{ruler}}\quad\hyperref[nt:dw1005]{p.\,\pageref*{nt:dw1005}}} \\
+$a,\ \sh^u x$ & Start of a run of separation times and the translate by $u$ of the chosen point. & \mbox{\hyperref[ruler]{\S\,\ref*{ruler}}\quad\hyperref[nt:dw1026]{p.\,\pageref*{nt:dw1026}}} \\
+$\omega,\ a,\ z(\omega)$ & Infinite binary sequence, nonnegative shift and associated point before shifting. & \mbox{\hyperref[labels]{\S\,\ref*{labels}}\quad\hyperref[nt:dw1040]{p.\,\pageref*{nt:dw1040}}} \\
+$(u_i,a_i),\ r$ & Label given by a binary prefix and an offset, and common prefix length. & \mbox{\hyperref[labels]{\S\,\ref*{labels}}\quad\hyperref[nt:dw1045]{p.\,\pageref*{nt:dw1045}}} \\
+$j,\ b_i$ & Count of distinct prefixes and number assigned to prefix $u_i$, starting at zero. & \mbox{\hyperref[labels]{\S\,\ref*{labels}}\quad\hyperref[nt:dw1045]{p.\,\pageref*{nt:dw1045}}} \\
+$K,\ d_i$ & One more than the largest offset and encoded location $K b_i+a_i$ for label $i$. & \mbox{\hyperref[labels]{\S\,\ref*{labels}}\quad\hyperref[nt:dw1045]{p.\,\pageref*{nt:dw1045}}} \\
+$D,\ |d_i-d_j|$ & Set of positive differences between encoded locations and the distance contributed by one pair. & \mbox{\hyperref[labels]{\S\,\ref*{labels}}\quad\hyperref[nt:dw1045]{p.\,\pageref*{nt:dw1045}}} \\
+$\binom{k}{2},\ y$ & Number of unordered pairs of labels and a two-sided source word satisfying avoidance. & \mbox{\hyperref[labels]{\S\,\ref*{labels}}\quad\hyperref[nt:dw1054]{p.\,\pageref*{nt:dw1054}}} \\
+$A,\ B,\ s$ & Beginning and excluded end of a prescribed block, and a comparison time in the block. & \mbox{\hyperref[labels]{\S\,\ref*{labels}}\quad\hyperref[nt:dw1060]{p.\,\pageref*{nt:dw1060}}} \\
+$q$ & Fixed bridge length, counting intervening symbols between successive legal blocks. & \mbox{\hyperref[dense]{\S\,\ref*{dense}}\quad\hyperref[nt:dw1091]{p.\,\pageref*{nt:dw1091}}} \\
+$r$ & Construction stage, bounding orders, prefix lengths, offsets and sizes of words visited. & \mbox{\hyperref[dense]{\S\,\ref*{dense}}\quad\hyperref[nt:dw1099]{p.\,\pageref*{nt:dw1099}}} \\
+$\sh^a z(\omega)$ & Shifted point. For fixed $a$, the image of the binary sequence space is a Cantor set. & \mbox{\hyperref[dense]{\S\,\ref*{dense}}\quad\hyperref[nt:dw1122]{p.\,\pageref*{nt:dw1122}}} \\
+$\text{Cylinder}$ & Set specified by fixing a finite block at a given position, possibly negative in a two-sided shift. & \mbox{\hyperref[dense]{\S\,\ref*{dense}}\quad\hyperref[nt:dw1122]{p.\,\pageref*{nt:dw1122}}} \\
+$a,\ R$ & Beginning and length of a run of good starts used to obtain a two-sided limit. & \mbox{\hyperref[exactproof]{\S\,\ref*{exactproof}}\quad\hyperref[nt:dw1143]{p.\,\pageref*{nt:dw1143}}} \\
+$0011,\ 00011$ & Blocks repeated periodically to separate the lists $\{1,2,3\}$ and $\{1,3,4\}$, respectively. & \mbox{\hyperref[finite]{\S\,\ref*{finite}}\quad\hyperref[nt:dw1168]{p.\,\pageref*{nt:dw1168}}} \\
+$\text{Sink}$ & Vertex with no outgoing edge in the current graph of admissible words. & \mbox{\hyperref[finite]{\S\,\ref*{finite}}\quad\hyperref[nt:dw1172]{p.\,\pageref*{nt:dw1172}}} \\
+$\max D+L-1$ & Number of symbols in each vertex of the finite test for a nonempty list $D$. & \mbox{\hyperref[finite]{\S\,\ref*{finite}}\quad\hyperref[nt:dw1204]{p.\,\pageref*{nt:dw1204}}} \\
+$\text{Golden mean}$ & Binary shift forbidding two consecutive ones. & \mbox{\hyperref[census]{\S\,\ref*{census}}\quad\hyperref[nt:dw1212]{p.\,\pageref*{nt:dw1212}}} \\
+$\text{No loop}$ & Three-vertex example with cycles of lengths two and three and no fixed point. & \mbox{\hyperref[census]{\S\,\ref*{census}}\quad\hyperref[nt:dw1212]{p.\,\pageref*{nt:dw1212}}} \\
+$\text{Consecutive}$ & Test of exactly the first $M$ positive distances. & \mbox{\hyperref[census]{\S\,\ref*{census}}\quad\hyperref[nt:dw1254]{p.\,\pageref*{nt:dw1254}}} \\
+$\text{Maximum}$ & Largest cost among $M$-element subsets of $\{1,\ldots,8\}$ only. & \mbox{\hyperref[census]{\S\,\ref*{census}}\quad\hyperref[nt:dw1254]{p.\,\pageref*{nt:dw1254}}} \\
+$\text{Primitive}$ & A period-$N$ word of least period $N$. Rotations count as one orbit. & \mbox{\hyperref[finite]{\S\,\ref*{finite}}\quad\hyperref[nt:dw1268]{p.\,\pageref*{nt:dw1268}}} \\
+$\text{Counting bound}$ & First length for which at least $N$ words occur. & \mbox{\hyperref[finite]{\S\,\ref*{finite}}\quad\hyperref[nt:dw1276]{p.\,\pageref*{nt:dw1276}}} \\
+$d,\ u_d$ & Least period and number of orbits of that period. & \mbox{\hyperref[finite]{\S\,\ref*{finite}}\quad\hyperref[nt:dw1314]{p.\,\pageref*{nt:dw1314}}} \\
+$\operatorname{tr}(B^N)$ & Sum of the diagonal entries, counting length-$N$ closed walks with a specified starting time. & \mbox{\hyperref[finite]{\S\,\ref*{finite}}\quad\hyperref[nt:dw1314]{p.\,\pageref*{nt:dw1314}}} \\
+$\text{Tour test}$ & Finite example using $96$ tags and $2{,}700$ letters per basic cycle. & \mbox{\hyperref[checks]{\S\,\ref*{checks}}\quad\hyperref[nt:dw1322]{p.\,\pageref*{nt:dw1322}}} \\
+$\text{Decoding check}$ & Comparison of the recovered word and position with an actual segment, including at lap boundaries. & \mbox{\hyperref[checks]{\S\,\ref*{checks}}\quad\hyperref[nt:dw1354]{p.\,\pageref*{nt:dw1354}}} \\
+\end{longtable}
+\normalsize
+\end{document}
