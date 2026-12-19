@@ -1,21 +1,16 @@
 # Distinct windows at prescribed distances
 
-**Yitzchak Shmalo · December 2026**
+How many consecutive letters tell two positions apart if their distance
+is on a given list? The largest distance can be enormous. What matters
+in the worst case is how many distances the list contains.
 
-[Read the paper](editions/v2/windows.pdf) · [LaTeX source](editions/v2/windows.tex) · [Proof audit](AUDIT.md)
+Take the repeating binary sequence `00110011…`. Two letters distinguish
+every pair of starts at distance 1, 2 or 3. For distances 1, 3 and 4,
+no binary sequence can do this with two letters. Three suffice. To check this,
+repeat `10001100010` and compare the three-letter words at each of the
+11 starts with those one, three and four places ahead, wrapping around.
 
-First edition: [PDF](windows.pdf) · [source](windows.tex)
-
-Take a long legal sequence and compare words starting at specified distances.
-How many letters must we read to guarantee a difference everywhere?
-In a mixing shift of finite type, the worst length grows like the logarithm
-of the number of distances divided by entropy, up to an additive constant.
-The distances themselves may be arbitrarily large.
-
-For a concrete example, the repeating binary word `0011` separates all
-starts at distances 1, 2 and 3 using just two letters. Replacing 2 by 4
-makes two letters impossible. The paper gives a ten-vertex proof and a
-three-letter witness.
+[Read the paper](editions/v2/windows.pdf) · [LaTeX source](editions/v2/windows.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25422012)
 
 ## Results
 
@@ -50,14 +45,11 @@ enabled. The tour check is the largest computation.
 | [periods.py](periods.py) | Exact least-period census, cross-checked with traces of adjacency powers |
 | [tour.py](tour.py) | Cycle joining, uniqueness at every starting position and 8,944 checks of cuts through altered laps |
 
-The paper and [audit](AUDIT.md) distinguish exhaustive finite calculations,
-sampled comparisons and general proofs. The [manifest](SHA256SUMS) covers all
-other files in this release.
+See the [proof audit](AUDIT.md) for the scope of the calculations and
+[checksums](SHA256SUMS) for the released files.
 
-## Typesetting and review
+## Typesetting
 
-Compile `windows.tex` three times with pdfLaTeX and shell escape disabled.
-Figures are drawn with TikZ. The bibliography is included in the source.
-The manuscript states the affiliation, support, interests and the role of
-AI. OpenAI Codex developed the arguments, text and programs as part of
-the author's Math Brain project.
+For the second edition, work in `editions/v2`. Run pdfLaTeX three times
+on `windows.tex` with shell escape disabled. The source includes the
+TikZ figures and the bibliography.
