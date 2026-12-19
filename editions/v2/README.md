@@ -1,20 +1,31 @@
 # Distinct windows at prescribed distances
 
-**Yitzchak Shmalo · second edition, 19 December 2026**
+Read the repeating sequence `00110011…` two letters at a time, moving
+one place after each reading. You see `00`, `01`, `11`, `10`, and then
+the cycle starts over. Two windows at distance 1, 2 or 3 can never match.
 
-[Read the paper](windows.pdf) · [LaTeX source](windows.tex) · [Notation map](windows.notation.json) · [First edition](../../windows.pdf)
+Replace 2 by 4 in that list. The sequence now fails, since the windows
+at distance 4 coincide. Can another binary sequence do better? No.
+With three letters per window, repeating `10001100010` works. Compare the
+11 starting positions with those one, three and four places ahead, wrapping
+around at the end.
 
-## Abstract
+[Read the paper](windows.pdf) · [LaTeX source](windows.tex) · [Notation map](windows.notation.json) · [Zenodo](https://doi.org/10.5281/zenodo.25422012)
 
-Let $X$ be a mixing shift of finite type of entropy $h>0$. For any $M$ prescribed positive distances there is a periodic point of $X$ whose length-$L$ windows differ at all these distances, at every starting position, with $L\le h^{-1}\log M+O_X(1)$. The bound is sharp up to the additive constant, independently of the largest distance. The subshift defined by the distance restrictions has entropy at least $c_X/\log(2M)$. We also construct a point of each sufficiently large least period $N$ whose $N$ cyclic windows of length $h^{-1}\log N+O_X(1)$ are distinct. Both statements follow by joining cycles of legal words and varying short portions of the resulting tour. For a mixing shift with a fixed point we obtain the sharp common separation length $2h^{-1}\log k+O_X(1)$ for forward-invariant distributional scrambling of order $k$.
+## From a list of distances to a cycle
 
-## This edition
+Theorem 2.1 asks how long the windows must be for a list of $M$ distances.
+In a mixing shift of finite type with entropy $h>0$, the worst case is
+$h^{-1}\log M$ up to an additive constant depending on the shift.
+The largest distance does not enter that estimate.
 
-The mathematics is that of the first edition. The paper is set in the traditional style, ends with a table of
-notation linked to the sections and definitions, prints the full affiliation on the first page, and cites the
-Math Brain paper by its DOI (10.5281/zenodo.24156239).
+Theorem 2.2 asks for distinct windows at every position on a cycle of
+length $N$. The corresponding length is $h^{-1}\log N$ up to bounded
+error for every sufficiently large $N$. Appendix C gives the construction.
 
-## Reproduction
+## Checking the examples
 
-Run `pdflatex windows.tex` three times. Only standard LaTeX packages are used. The programs and recorded outputs in
-the repository root reproduce the finite checks; the main README gives the commands.
+The [guide to the programs](../../README.md) explains how to run the
+calculations and compare the results with the recorded counts.
+To build the paper, run `pdflatex -no-shell-escape windows.tex` three
+times in this directory.
