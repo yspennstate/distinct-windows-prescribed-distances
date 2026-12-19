@@ -58,4 +58,4 @@ Compile `windows.tex` three times with pdfLaTeX and shell escape disabled.
 Figures are drawn with TikZ. The bibliography is included in the source.
 The manuscript states the affiliation, support, interests and the role of
 AI. OpenAI Codex developed the arguments, text and programs as part of
-the author's Math Brain project. Independent human review remains open.
+the author's Math Brain project.
