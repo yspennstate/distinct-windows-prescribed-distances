@@ -1,6 +1,6 @@
 # Distinct windows at prescribed distances
 
-**Yitzchak Shmalo · December 2026 · AI-assisted preprint pending human review**
+**Yitzchak Shmalo · December 2026**
 
 [Read the paper](windows.pdf) · [LaTeX source](windows.tex) · [Proof audit](AUDIT.md)
 
